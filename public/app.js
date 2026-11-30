@@ -74,7 +74,24 @@ function render() {
     const jobRegionNorm = normRegion(j.region || "All India");
     const regionOk = !selRegionNorm || jobRegionNorm === selRegionNorm || (selRegionNorm === "india" && jobRegionNorm === "all india");
     const qualHay = [j.qualification, j.title, j.description].join(" ").toLowerCase();
-    const qualOk = !qual || (qual === "graduate" ? /graduat|bachelor|degree|b\.e|b\.tech|mbbs|llb|b\.sc|b\.com/i.test(qualHay) : qualHay.includes(qual));
+    const matchQual = (qVal, text) => {
+    if (!qVal) return true;
+    const map = {
+      "8th": /\b8th\b|middle\s*pass|class\s*8|anganwadi|home\s*guard|class[\s-]*iv|\bmts\b/i,
+      "10th": /\b10th\b|matric|high\s*school/i,
+      "12th": /\b12th\b|10\+2|intermediate|higher\s*secondary|senior\s*secondary|\bhsc\b/i,
+      "iti": /\biti\b|ncvt|scvt|trade\s*certificate|apprentice/i,
+      "diploma": /diploma|polytechnic|d\.el\.ed|\bgnm\b/i,
+      "graduate": /graduat|bachelor|degree|\bb\.e\b|\bb\.tech\b|\bmbbs\b|\bllb\b|\bb\.sc\b|\bb\.com\b|\bbca\b|\bbba\b/i,
+      "btech": /\bb\.?\s*tech\b|\bb\.?\s*e\.?\b|engineering\s*degree|graduate\s*engineer|trainee\s*engineer|\bgate\b/i,
+      "pg": /post\s*graduat|\bpg\b|\bm\.?sc\b|\bm\.?com\b|\bmba\b|\bmca\b|\bm\.?tech\b|master'?s|ph\.?d/i,
+      "b.ed": /b\.?\s*ed|d\.?\s*el\.?\s*ed|\bctet\b|\bhtet\b|\buptet\b|\btet\b|teacher|teaching|lecturer/i,
+      "medical": /mbbs|bds|bams|bhms|nursing|staff\s*nurse|\bgnm\b|\banm\b|medical|lab\s*technician|\bmlt\b|pharma|dental|ayurveda/i,
+      "llb": /\bllb\b|\blaw\b|civil\s*judge|pcs-?j|\bapo\b|legal\s*officer|advocate/i
+    };
+    return map[qVal] ? map[qVal].test(text) : text.includes(qVal);
+  };
+    const qualOk = matchQual(qual, qualHay);
     return (
       (!q || hay.includes(q)) &&
       (!type || j.type === type) &&
