@@ -273,10 +273,47 @@ daily();
 
 async function loadPublishedTests() {
   const el = $("#publishedTests");
+  if (!el) return;
   try {
     const r = await fetch("/api/tests"), d = await r.json();
-    el.innerHTML = (d.tests || []).map((t) => `<div class="admin-row"><div><b>${esc(t.title)}</b><small>${esc(t.exam)} · ${t.questionCount} questions · ${t.duration} min</small></div><button class="btn primary" data-startset="${esc(t.id)}">Start test</button></div>`).join("") || "<p class=muted-note>No admin-published tests yet.</p>";
-    document.querySelectorAll("[data-startset]").forEach((b) => { b.onclick = () => startSavedTest(b.dataset.startset); });
+    const allSets = d.tests || [];
+    if (!allSets.length) {
+      el.innerHTML = "<p class=muted-note>No admin-published tests yet.</p>";
+      return;
+    }
+    const exams = [...new Set(allSets.map((t) => t.exam).filter(Boolean))];
+    let visibleLimit = 50;
+    el.innerHTML = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <input id="pubTestSearch" type="search" placeholder="Search ${allSets.length} Hard Mocks (SSC GD, JKSSB, RRB, Army, CA 2026…)" style="flex:1;min-width:210px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;">
+        <select id="pubTestExam" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;background:#fff;">
+          <option value="">All Exams (${allSets.length} Hard Mocks)</option>
+          ${exams.map((ex) => `<option value="${esc(ex)}">${esc(ex)} (${allSets.filter((t) => t.exam === ex).length})</option>`).join("")}
+        </select>
+      </div>
+      <div id="pubTestCount" style="font-size:12px;color:#475569;margin-bottom:8px;font-weight:600;"></div>
+      <div id="pubTestRows" style="max-height:480px;overflow-y:auto;padding-right:4px;"></div>
+      <div id="pubTestMoreWrap" style="margin-top:10px;text-align:center;"></div>
+    `;
+    const renderPubRows = () => {
+      const q = ($("#pubTestSearch")?.value || "").toLowerCase().trim();
+      const ex = $("#pubTestExam")?.value || "";
+      const filtered = allSets.filter((t) => (!ex || t.exam === ex) && (!q || `${t.title} ${t.exam}`.toLowerCase().includes(q)));
+      const slice = filtered.slice(0, visibleLimit);
+      if ($("#pubTestCount")) $("#pubTestCount").textContent = `Showing ${slice.length} of ${filtered.length} matching Hard Mock Tests (Total: ${allSets.length} • 100 Questions Each)`;
+      $("#pubTestRows").innerHTML = slice.map((t) => `<div class="admin-row"><div><b>${esc(t.title)}</b><small>${esc(t.exam)} · ${t.questionCount} questions · ${t.duration} min</small></div><button class="btn primary" data-startset="${esc(t.id)}">Start test</button></div>`).join("") || "<p class=muted-note>No mock test matches your filter.</p>";
+      el.querySelectorAll("[data-startset]").forEach((b) => { b.onclick = () => startSavedTest(b.dataset.startset); });
+      const moreWrap = $("#pubTestMoreWrap");
+      if (moreWrap) {
+        moreWrap.innerHTML = filtered.length > visibleLimit
+          ? `<button type="button" class="btn" id="loadMoreMocksBtn">Load 50 More Tests (${filtered.length - visibleLimit} remaining)</button>`
+          : "";
+        $("#loadMoreMocksBtn")?.addEventListener("click", () => { visibleLimit += 50; renderPubRows(); });
+      }
+    };
+    $("#pubTestSearch")?.addEventListener("input", () => { visibleLimit = 50; renderPubRows(); });
+    $("#pubTestExam")?.addEventListener("change", () => { visibleLimit = 50; renderPubRows(); });
+    renderPubRows();
   } catch {
     el.textContent = "Could not load published tests.";
   }

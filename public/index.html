@@ -169,7 +169,7 @@
           <option>Lakshadweep</option>
           <option>Puducherry</option>
         </select>
-        <select id="categoryFilter">
+        <select id="categoryFilter" aria-label="Filter by department">
           <option value="">All departments</option>
           <option>JKSSB</option>
           <option>SSC</option>
@@ -187,11 +187,47 @@
           <option>PSU / Finance</option>
           <option>PSU / Executive</option>
           <option>ITI / Trainee</option>
-          <option>Scholarship</option>
+          <option>Judiciary</option>
           <option>Medical</option>
+          <option>Scholarship</option>
+          <option>State Govt</option>
+          <option>Central Govt</option>
           <option>Other</option>
         </select>
-                <select id="qualFilter" aria-label="Filter by qualification">
+        <select id="examFilter" aria-label="Filter by exam or job name">
+          <option value="">All Exam / Job Names</option>
+          <option value="army gd">Army GD / Agniveer</option>
+          <option value="ssc gd">SSC GD Constable</option>
+          <option value="ssc chsl">SSC CHSL (10+2)</option>
+          <option value="ssc cgl">SSC CGL</option>
+          <option value="ssc mts">SSC MTS &amp; Havaldar</option>
+          <option value="ssc cpo">SSC CPO SI</option>
+          <option value="stenographer">SSC / State Stenographer</option>
+          <option value="rrb ntpc">Railway RRB NTPC</option>
+          <option value="group d">Railway RRB Group D</option>
+          <option value="alp">Railway RRB ALP / Technician</option>
+          <option value="apprentice">Railway / PSU Act Apprentice</option>
+          <option value="jkssb">JKSSB (Class-IV / MTS / JE / Patwari)</option>
+          <option value="jk police">J&amp;K Police Constable / SI</option>
+          <option value="afcat">Air Force AFCAT / Agniveer</option>
+          <option value="navy">Indian Navy SSR / MR</option>
+          <option value="paramilitary">BSF / CRPF / CISF / Assam Rifles</option>
+          <option value="sbi">SBI PO / Clerk / SCO</option>
+          <option value="ibps">IBPS PO / Clerk / RRB</option>
+          <option value="rbi">RBI / NABARD / SIDBI / Bank</option>
+          <option value="ctet">CTET / UPTET / Super TET</option>
+          <option value="ugc net">UGC NET / CSIR NET / Lecturer</option>
+          <option value="upsc">UPSC CSE / NDA / CDS / CAPF</option>
+          <option value="upsssc">UPSSSC / UPPSC (UP Govt)</option>
+          <option value="bpsc">BPSC / BSSC (Bihar Govt)</option>
+          <option value="rpsc">RPSC / RSSB (Rajasthan Govt)</option>
+          <option value="dsssb">Delhi DSSSB / Delhi Police</option>
+          <option value="uksssc">UKSSSC (Uttarakhand Police / SI)</option>
+          <option value="judiciary">Civil Judge (PCS-J) / High Court</option>
+          <option value="je">Junior Engineer (JE) / AE</option>
+          <option value="medical">Medical / Nursing / AIIMS</option>
+        </select>
+        <select id="qualFilter" aria-label="Filter by qualification">
           <option value="">All qualifications</option>
           <option value="8th">8th Pass</option>
           <option value="10th">10th Pass</option>
@@ -205,9 +241,10 @@
           <option value="medical">Medical / Nursing / MLT</option>
           <option value="llb">LLB / Law</option>
         </select>
-        <select id="sortFilter">
+        <select id="sortFilter" aria-label="Sort updates">
           <option value="new">Newest first</option>
           <option value="date">Last date soonest</option>
+          <option value="closing-week">🔥 Closing This Week (7 Days)</option>
         </select>
       </div>
 

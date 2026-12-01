@@ -100,7 +100,10 @@
       const type = chipType || (document.getElementById("typeFilter")?.value || "");
       const region = document.getElementById("regionFilter")?.value || "";
       const cat = document.getElementById("categoryFilter")?.value || "";
+      const examName = (document.getElementById("examFilter")?.value || "").toLowerCase().trim();
       const qual = (document.getElementById("qualFilter")?.value || "").toLowerCase().trim();
+      const sortMode = document.getElementById("sortFilter")?.value || "new";
+      const cwActive = document.getElementById("closingWeekBtn")?.classList.contains("active") || sortMode === "closing-week";
       const selRegionNorm = normRegion(region);
 
       return allJobs.filter((j) => {
@@ -108,9 +111,12 @@
         const hay = [j.title, j.organization, j.category, j.description, j.qualification, j.type, j.region, j.lastDate].join(" ").toLowerCase();
         const jobRegionNorm = normRegion(j.region || "All India");
         const regionOk = !selRegionNorm || jobRegionNorm === selRegionNorm || (selRegionNorm === "india" && jobRegionNorm === "all india");
-        const qualHay = [j.qualification, j.title, j.description].join(" ").toLowerCase();
-        const qualOk = !qual || (qual === "graduate" ? /graduat|bachelor|degree|b\.e|b\.tech|mbbs|llb|b\.sc|b\.com/i.test(qualHay) : qualHay.includes(qual));
-        return (!q || hay.includes(q)) && (!type || j.type === type) && regionOk && (!cat || j.category === cat) && qualOk;
+        const qualHay = [j.qualification, j.title, j.description, j.category].join(" ").toLowerCase();
+        const qualOk = typeof matchesQualification === "function" ? matchesQualification(qual, qualHay) : (!qual || qualHay.includes(qual));
+        const examOk = typeof matchesExamName === "function" ? matchesExamName(examName, hay) : (!examName || hay.includes(examName));
+        const closingOk = !cwActive || (typeof isClosingThisWeek === "function" ? isClosingThisWeek(j) : true);
+        const typeOk = !type || j.type === type || (type === "Job" && j.type === "Latest Job");
+        return (!q || hay.includes(q)) && typeOk && regionOk && (!cat || j.category === cat) && examOk && qualOk && closingOk;
       });
     }
 
@@ -236,7 +242,7 @@
       }
     }
 
-    ["searchInput", "typeFilter", "regionFilter", "categoryFilter", "qualFilter"].forEach((id) => {
+    ["searchInput", "typeFilter", "regionFilter", "categoryFilter", "examFilter", "qualFilter", "sortFilter"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener(id === "searchInput" ? "input" : "change", renderBoard);
     });
