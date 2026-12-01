@@ -784,8 +784,17 @@ app.delete("/api/admin/review-queue/:id", requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
-function readArray(file) { return readJson(file, []); }
-function writeArray(file, data) { writeJson(file, data); }
+let _testsCache = null;
+function readArray(file) {
+  if (file === TESTS_FILE && _testsCache) return _testsCache;
+  const arr = readJson(file, []);
+  if (file === TESTS_FILE) _testsCache = arr;
+  return arr;
+}
+function writeArray(file, data) {
+  if (file === TESTS_FILE) _testsCache = data;
+  writeJson(file, data);
+}
 
 app.get("/api/resources", (req, res) => res.json({ resources: readArray(RESOURCES_FILE).filter((x) => x.status === "published" && !x.deletedAt) }));
 app.get("/api/admin/resources", requireAdmin, (req, res) => res.json({ resources: readArray(RESOURCES_FILE) }));
