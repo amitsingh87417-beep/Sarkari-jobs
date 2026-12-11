@@ -1,8 +1,8 @@
 {
   "name": "sarkari-job-universe",
-  "version": "1.0.0",
+  "version": "5.0.0",
   "private": true,
-  "description": "Sarkari Job Universe v1.0 \u2014 1,00,000 Hard Exam PDFs (100 Questions Each), Unlimited Practice Questions & Smart Mock Tests, Auto-Expiring Live Job Board, Real CBT Simulator & Typing Pro",
+  "description": "Sarkari Jobs Fast v5.0 Pro — 100 Ready-to-Download 100-Q Hard Exam PDFs (10,000 Questions), 514 SSR SEO Pages, 5,00,000+ Typing Passages, 10,000+ Mock Tests & PWA App",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

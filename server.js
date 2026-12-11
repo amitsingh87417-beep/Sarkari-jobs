@@ -1,3 +1,4 @@
+const zlib = require("zlib");
 const express = require("express");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
@@ -8,6 +9,34 @@ const multer = require("multer");
 const questionEngine = require("./lib/question-engine");
 
 const app = express();
+
+// v2.0 Fast Gzip Compression Middleware (zero extra npm dependencies)
+app.use((req, res, next) => {
+  const ae = String(req.headers["accept-encoding"] || "");
+  if (!ae.includes("gzip")) return next();
+  const origSend = res.send.bind(res);
+  res.send = (body) => {
+    const ct = String(res.getHeader("Content-Type") || "");
+    const isCompressible =
+      typeof body === "string" ||
+      (Buffer.isBuffer(body) && /text|json|javascript|xml|svg/i.test(ct));
+    if (isCompressible && !res.getHeader("Content-Encoding")) {
+      const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body), "utf8");
+      if (buf.length > 1024) {
+        try {
+          const gz = zlib.gzipSync(buf, { level: 6 });
+          res.setHeader("Content-Encoding", "gzip");
+          res.setHeader("Vary", "Accept-Encoding");
+          res.setHeader("Content-Length", gz.length);
+          return origSend(gz);
+        } catch {}
+      }
+    }
+    return origSend(body);
+  };
+  next();
+});
+
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const SESSION_SECRET = process.env.SESSION_SECRET;
@@ -197,7 +226,13 @@ app.get("/sitemap.xml", (req, res) => {
     { loc: "/typing-wall.html", freq: "daily", prio: "0.95" },
     { loc: "/mock-test.html", freq: "daily", prio: "0.95" },
     { loc: "/papers.html", freq: "daily", prio: "0.95" },
-    { loc: "/student-hub.html", freq: "weekly", prio: "0.9" },
+    { loc: "/student-hub.html", freq: "daily", prio: "0.9" },
+    { loc: "/all-india-jobs.html", freq: "daily", prio: "0.95" },
+    { loc: "/jk-jobs.html", freq: "daily", prio: "0.95" },
+    { loc: "/admit-cards-results.html", freq: "daily", prio: "0.95" },
+    { loc: "/ssc-railway-mock-tests.html", freq: "daily", prio: "0.95" },
+    { loc: "/typing-test-guide.html", freq: "daily", prio: "0.95" },
+    { loc: "/about.html", freq: "monthly", prio: "0.7" },
     { loc: "/contact.html", freq: "monthly", prio: "0.5" },
     { loc: "/privacy-policy.html", freq: "monthly", prio: "0.4" },
     { loc: "/terms.html", freq: "monthly", prio: "0.4" }
@@ -205,7 +240,7 @@ app.get("/sitemap.xml", (req, res) => {
 
   const payload = readJobsPayload();
   const activeJobs = (payload.jobs || []).filter(
-    (j) => (!j.status || j.status === "published") && !isJobExpired(j) && j.id
+    (j) => (!j.status || j.status === "published" || j.status === "Active") && !isJobExpired(j) && j.id
   );
 
   let pdfUrls = [];
@@ -232,6 +267,13 @@ app.get("/sitemap.xml", (req, res) => {
       const safeId = encodeURIComponent(j.id);
       return `<url><loc>${base}/job.html?id=${safeId}</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`;
     }),
+    ...[
+      "All India","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"
+    ].map((reg) => `<url><loc>${base}/?region=${encodeURIComponent(reg)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>`),
+    ...SJU_REGIONS_36.map((r) => `<url><loc>${base}/state/${sjuSlug(r)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>`),
+    ...Object.keys(questionEngine.REAL_EXAM_PRESETS || {}).map((k) => `<url><loc>${base}/exam/${sjuSlug(k)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>`),
+    ...SJU_TYPING_EXAMS.map((e) => `<url><loc>${base}/typing-exam/${e.slug}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>`),
+    ...activeJobs.map((j) => `<url><loc>${base}/job/${encodeURIComponent(j.id)}</loc><lastmod>${String(j.updatedAt || today).slice(0, 10)}</lastmod><changefreq>daily</changefreq><priority>0.88</priority></url>`),
     ...pdfUrls
   ];
 
@@ -244,7 +286,7 @@ app.get("/sitemap.xml", (req, res) => {
 app.get("/api/jobs", (req, res) => {
   const payload = readJobsPayload();
   const jobs = payload.jobs
-    .filter((j) => (!j.status || j.status === "published") && !isJobExpired(j))
+    .filter((j) => (!j.status || j.status === "published" || j.status === "Active") && !isJobExpired(j))
     .map((j) => ({ ...j, status: j.status || "published" }));
   res.json({ jobs, updatedAt: payload.updatedAt || new Date().toISOString(), autoExpiryEnabled: true });
 });
@@ -382,15 +424,26 @@ const seed = [
 ];
 if (!fs.existsSync(DATA_FILE)) writeJobs(seed);
 
+// v3.5 Fast RAM JSON Cache (auto-refreshes whenever file mtime changes)
+const __sjuJsonCache = new Map();
 function readJson(file, fallback = []) {
-  try { return JSON.parse(fs.readFileSync(file, "utf8")); }
-  catch { return fallback; }
+  try {
+    const stat = fs.statSync(file);
+    const hit = __sjuJsonCache.get(file);
+    if (hit && hit.mtimeMs === stat.mtimeMs) return hit.data;
+    const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+    __sjuJsonCache.set(file, { mtimeMs: stat.mtimeMs, data: parsed });
+    return parsed;
+  } catch {
+    return fallback;
+  }
 }
 function writeJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = file + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(value, null, 2));
   fs.renameSync(tmp, file);
+  __sjuJsonCache.delete(file);
 }
 function stripHtml(s) {
   return String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
@@ -1601,7 +1654,7 @@ app.get("/api/question-engine/pool", (req, res) => {
 });
 
 app.post("/api/mock-test/real-paper", (req, res) => {
-  const exam = String(req.body.exam || "SSC GD").slice(0, 40);
+  const exam = String(req.body.exam || "SSC GD").slice(0, 64);
   const difficulty = ["Easy", "Medium", "Hard"].includes(req.body.difficulty) ? req.body.difficulty : "Hard";
   const lang = String(req.body.lang || "en").toLowerCase().startsWith("hi") ? "hi" : "en";
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -1738,7 +1791,7 @@ app.get("/api/pdf-sets/generate", (req, res) => {
 
 app.get("/api/jobs/auto-status", (req, res) => {
   const payload = readJobsPayload();
-  const activeCount = payload.jobs.filter((j) => (!j.status || j.status === "published") && !isJobExpired(j)).length;
+  const activeCount = payload.jobs.filter((j) => (!j.status || j.status === "published" || j.status === "Active") && !isJobExpired(j)).length;
   const automation = readJson(path.join(DATA_DIR, "automation.json"), {});
   res.json({
     ok: true,
@@ -1751,6 +1804,459 @@ app.get("/api/jobs/auto-status", (req, res) => {
     lastFeedSync: automation.lastRun || null
   });
 });
+
+
+// ==================== v4.0 PRO: SARKARI JOBS FAST — DYNAMIC SSR SEO PAGES ENGINE ====================
+const SJU_BASE_URL = (process.env.SITE_URL || "https://sarkari-jobs-fast.onrender.com").replace(/\/$/, "");
+
+function sjuSlug(str) {
+  return String(str || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function sjuEsc(str) {
+  return String(str ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+const SJU_REGIONS_36 = [
+  "All India","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat",
+  "Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra",
+  "Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu",
+  "Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands",
+  "Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh",
+  "Lakshadweep","Puducherry"
+];
+
+const SJU_TYPING_EXAMS = [
+  { slug: "ssc-chsl", name: "SSC CHSL (10+2) English Typing Test", wpm: "35 WPM", rule: "1,750 key depressions in 10 mins • Max 5% error (UR) / 7% (Reserved)" },
+  { slug: "ssc-cgl-dest", name: "SSC CGL DEST Typing Test", wpm: "27 WPM", rule: "2,000 key depressions in 15 mins • Strict accuracy standard" },
+  { slug: "ssc-stenographer", name: "SSC Stenographer Skill & Typing Test", wpm: "35–40 WPM", rule: "Transcription speed & accuracy test for Grade C & D" },
+  { slug: "rrb-ntpc", name: "Railway RRB NTPC Typing Skill Test", wpm: "30 WPM", rule: "30 WPM English / 25 WPM Hindi • No Backspace mode" },
+  { slug: "crpf-bsf-hcm", name: "CRPF / BSF Head Constable Ministerial (HCM) Typing", wpm: "35 WPM", rule: "35 WPM English • Every mistake beyond 5% deducts 10 words" },
+  { slug: "cisf-ssb-itbp-hcm", name: "CISF / SSB / ITBP Head Constable Ministerial Typing", wpm: "35 WPM", rule: "35 WPM English / 30 WPM Hindi • Paramilitary strict accuracy" },
+  { slug: "delhi-police-hcm", name: "Delhi Police Head Constable Ministerial Typing", wpm: "30–35 WPM", rule: "25 Marks Speed Test • 10 Minutes English/Hindi CBT" },
+  { slug: "jkssb-junior-assistant", name: "JKSSB Junior Assistant Typing Test", wpm: "35 WPM", rule: "Minimum 35 WPM with 90%+ accuracy for J&K UT/Divisional/District Cadres" },
+  { slug: "jk-high-court", name: "Jammu & Kashmir High Court Typist / Junior Assistant", wpm: "35–40 WPM", rule: "Legal & official court dictation passages with 92%+ accuracy" },
+  { slug: "allahabad-high-court", name: "Allahabad High Court RO / ARO / Computer Assistant Typing", wpm: "25–30 WPM", rule: "500 words in 20 mins • Minimum 25 WPM English Computer Knowledge" },
+  { slug: "supreme-court-jca", name: "Supreme Court Junior Court Assistant (JCA) Typing", wpm: "35–40 WPM", rule: "Minimum 35 WPM with max 3% mistake ceiling" },
+  { slug: "high-court-jca", name: "All-India High Court Legal Typing Test", wpm: "40–45 WPM", rule: "Legal punctuation, capitalization & judgment transcription standard" },
+  { slug: "upsssc-junior-assistant", name: "UPSSSC Junior Assistant (UP) Typing Test", wpm: "30 WPM", rule: "30 WPM English & 25 WPM Hindi (Mangal/Kruti Dev)" },
+  { slug: "rajasthan-rssb-ldc", name: "Rajasthan RSSB LDC / Junior Assistant Typing Test", wpm: "30 WPM", rule: "10 min English + 10 min Hindi Speed & Efficiency Test" },
+  { slug: "bihar-beltron-deo", name: "Bihar Beltron DEO / BSSC Typing Test", wpm: "30 WPM", rule: "30 WPM English / 25 WPM Hindi Mangal Remington Gail" },
+  { slug: "mp-cpct", name: "MP CPCT (Madhya Pradesh) Typing Scorecard Test", wpm: "30 WPM", rule: "30 WPM English & 20 WPM Hindi Net Speed Certification" },
+  { slug: "haryana-hssc-clerk", name: "Haryana HSSC Clerk / HARTRON DEO Typing", wpm: "30 WPM", rule: "30 WPM English / 25 WPM Hindi with 90%+ accuracy" },
+  { slug: "punjab-psssb-clerk", name: "Punjab PSSSB Clerk / Patwari Typing Test", wpm: "30 WPM", rule: "30 WPM English & Punjabi (Raavi) Qualifying Speed" },
+  { slug: "state-ldc-cpct", name: "All-State LDC / UDC / Secretariat Clerk Typing", wpm: "30–35 WPM", rule: "Standard 10-minute clerical typing skill test across all 28 States" },
+  { slug: "hindi-mangal-inscript", name: "Hindi Typing (Mangal Inscript / Remington Gail)", wpm: "30 WPM", rule: "30 WPM Hindi Devanagari official exam passages" },
+  { slug: "hindi-kruti-dev", name: "Hindi Typing (Kruti Dev 010 / 016 Practice)", wpm: "30 WPM", rule: "State PSC, Police Ministerial & Court Hindi typing standard" }
+];
+
+function renderSsrShell({ title, desc, canonicalPath, h1, subtitle, bodyHtml, extraSchema = "" }) {
+  const canonical = `${SJU_BASE_URL}${canonicalPath}`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="application-name" content="Sarkari Jobs Fast">
+  <meta property="og:site_name" content="Sarkari Jobs Fast">
+  <link rel="canonical" href="${sjuEsc(canonical)}">
+  <title>${sjuEsc(title)}</title>
+  <meta name="description" content="${sjuEsc(desc)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${sjuEsc(canonical)}">
+  <meta property="og:title" content="${sjuEsc(title)}">
+  <meta property="og:description" content="${sjuEsc(desc)}">
+  <meta property="og:image" content="${SJU_BASE_URL}/favicon-512x512.png">
+  <link rel="shortcut icon" href="${SJU_BASE_URL}/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="${SJU_BASE_URL}/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="${SJU_BASE_URL}/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="${SJU_BASE_URL}/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  ${extraSchema}
+  <style>
+    body{background:#f4f7fc;color:#0f172a;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .ssr-wrap{max-width:1100px;margin:20px auto 54px;padding:0 16px}
+    .ssr-hero{background:linear-gradient(125deg,#0f172a,#1e3a8a 56%,#0e7490);color:#fff;border-radius:20px;padding:26px;margin-bottom:18px}
+    .ssr-hero h1{margin:0 0 8px;color:#fff;font-size:clamp(22px,4vw,34px);line-height:1.25}
+    .ssr-hero p{margin:0;color:#dbeafe;font-size:14px;line-height:1.65}
+    .ssr-card{background:#fff;border:1px solid #dce4f0;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(15,23,42,.04)}
+    .ssr-job{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:10px;text-decoration:none;color:#0f172a;background:#fff}
+    .ssr-job:hover{border-color:#155eef;background:#f8fbff}
+    .ssr-tag{background:#eef4ff;color:#155eef;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+    .ssr-btn{display:inline-block;background:#155eef;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:10px 15px;border-radius:10px;margin-right:8px;margin-top:8px}
+    .ssr-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+    .ssr-links a{background:#fff;border:1px solid #cbd5e1;color:#1e293b;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brandmark"><img src="/favicon-192x192.png" alt="Sarkari Jobs Fast" width="40" height="40"></span>
+      <span>Sarkari Jobs <b>Fast</b><small>SARKARI JOB UNIVERSE • v4.0</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/all-india-jobs.html">All India Jobs</a>
+      <a href="/jk-jobs.html">J&amp;K Jobs</a>
+      <a href="/mock-test.html">10,000 Mock Tests</a>
+      <a href="/typing-wall.html">5L Typing Pro</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </header>
+  <main class="ssr-wrap">
+    <section class="ssr-hero">
+      <h1>${sjuEsc(h1)}</h1>
+      <p>${sjuEsc(subtitle)}</p>
+    </section>
+    ${bodyHtml}
+    <nav class="ssr-links" aria-label="State &amp; Exam Directory">
+      <a href="/">🏠 Sarkari Jobs Fast Home</a>
+      <a href="/state/jammu-and-kashmir">🏔️ J&amp;K Jobs</a>
+      <a href="/state/uttar-pradesh">🏛️ UP Jobs</a>
+      <a href="/state/bihar">🏛️ Bihar Jobs</a>
+      <a href="/state/rajasthan">🏛️ Rajasthan Jobs</a>
+      <a href="/state/delhi">🏛️ Delhi Jobs</a>
+      <a href="/exam/jkssb-patwari">🧠 JKSSB Patwari 100-Q Mock</a>
+      <a href="/exam/ssc-chsl">🧠 SSC CHSL 100-Q Mock</a>
+      <a href="/typing-exam/ssc-chsl">⌨️ SSC CHSL 35 WPM Typing</a>
+      <a href="/typing-exam/jkssb-junior-assistant">⌨️ JKSSB 35 WPM Typing</a>
+    </nav>
+  </main>
+  <script src="/v20-advance-bar.js?v=4.0" defer></script>
+</body>
+</html>`;
+}
+
+// 1. State / UT Dedicated SEO Pages (/state/:slug)
+app.get("/state/:slug", (req, res) => {
+  const slug = String(req.params.slug || "").toLowerCase();
+  const region = SJU_REGIONS_36.find((r) => sjuSlug(r) === slug);
+  if (!region) return res.redirect("/");
+  const payload = readJobsPayload();
+  const active = (payload.jobs || []).filter(
+    (j) => (!j.status || j.status === "published" || j.status === "Active") && !isJobExpired(j)
+  );
+  const matched = active.filter((j) => sjuSlug(j.region) === slug || j.region === "All India").slice(0, 35);
+  const listHtml = matched.map((j) => `
+    <a class="ssr-job" href="/job/${encodeURIComponent(j.id)}">
+      <div><b>${sjuEsc(j.title)}</b><div style="font-size:12px;color:#64748b;margin-top:3px">${sjuEsc(j.organization || region)} • ${sjuEsc(j.qualification || "Check Notice")} • Fee: ${sjuEsc(j.applicationFee || "Check Notice")} • Last Date: ${sjuEsc(j.lastDate || "Active")}</div></div>
+      <span class="ssr-tag">${sjuEsc(j.badge || j.type || "Active")}</span>
+    </a>`).join("");
+  const html = renderSsrShell({
+    title: `${region} Govt Jobs 2026–2027, Admit Cards & Results | Sarkari Jobs Fast`,
+    desc: `Latest ${region} government jobs, district cadre vacancies, admit cards, results, 10,000+ free 100-Q mock tests & typing practice on Sarkari Jobs Fast.`,
+    canonicalPath: `/state/${slug}`,
+    h1: `${region} Live Government Jobs, Admit Cards & Results (2026–2027)`,
+    subtitle: `Verified active ${region} state, district cadre & All-India recruitments with qualification, age limit, fee and direct official .gov.in apply links.`,
+    bodyHtml: `
+      <div class="ssr-card">
+        <a class="ssr-btn" href="/mock-test.html">🧠 Start ${sjuEsc(region)} 100-Q Mock Test</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ 5,00,000+ Exam Typing Test</a>
+        <a class="ssr-btn" href="/papers.html">📄 Download 100-Q Hard PDFs</a>
+      </div>
+      <div class="ssr-card"><h2>🔴 Active ${sjuEsc(region)} &amp; All-India Updates (${matched.length})</h2>${listHtml}</div>`
+  });
+  res.set("Cache-Control", "public, max-age=900").type("text/html").send(html);
+});
+
+// 2. Exam Dedicated SEO Pages (/exam/:slug)
+app.get("/exam/:slug", (req, res) => {
+  const slug = String(req.params.slug || "").toLowerCase();
+  const presets = questionEngine.REAL_EXAM_PRESETS || {};
+  const examKey = Object.keys(presets).find((k) => sjuSlug(k) === slug);
+  if (!examKey) return res.redirect("/mock-test.html");
+  const p = presets[examKey];
+  const secList = (p.sections || []).map(([n, c]) => `<li><b>${sjuEsc(n)}:</b> ${c} Questions</li>`).join("");
+  const html = renderSsrShell({
+    title: `${examKey} Free 100-Question Mock Tests (10,000 Sets) | Sarkari Jobs Fast`,
+    desc: `Attempt 10,000+ free ${examKey} CBT mock tests (${p.total} Questions, ${p.durationMin} Mins, -${p.negative} negative marking) in English & Hindi on Sarkari Jobs Fast.`,
+    canonicalPath: `/exam/${slug}`,
+    h1: `${examKey} — 10,000+ Free Real CBT Mock Tests (Latest Pattern)`,
+    subtitle: `${p.title} • ${p.total} Questions • ${p.durationMin} Minutes • Negative Marking: -${p.negative} • English & Hindi Medium.`,
+    bodyHtml: `
+      <div class="ssr-card">
+        <h2>📋 Official Exam Pattern (${sjuEsc(examKey)})</h2>
+        <ul>${secList}</ul>
+        <a class="ssr-btn" href="/mock-test.html">🚀 Start ${sjuEsc(examKey)} Mock Test Set #1–#10,000</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ Practice Exam Typing</a>
+      </div>`
+  });
+  res.set("Cache-Control", "public, max-age=1800").type("text/html").send(html);
+});
+
+// 3. Typing Exam Dedicated SEO Pages (/typing-exam/:slug)
+app.get("/typing-exam/:slug", (req, res) => {
+  const slug = String(req.params.slug || "").toLowerCase();
+  const ex = SJU_TYPING_EXAMS.find((e) => e.slug === slug);
+  if (!ex) return res.redirect("/typing-wall.html");
+  const html = renderSsrShell({
+    title: `${ex.name} (${ex.wpm}) — 5,00,000+ Free Passages | Sarkari Jobs Fast`,
+    desc: `Free online ${ex.name} simulator with 5,00,000+ real exam passages, ${ex.wpm} target gauge, accuracy checker & qualification verdict on Sarkari Jobs Fast.`,
+    canonicalPath: `/typing-exam/${slug}`,
+    h1: `${ex.name} — 5,00,000+ Real Exam Passages`,
+    subtitle: `Official Qualification Standard: ${ex.wpm} • ${ex.rule}`,
+    bodyHtml: `
+      <div class="ssr-card">
+        <h2>⌨️ Qualification Rules &amp; Free Simulator</h2>
+        <p><b>Target Speed:</b> ${sjuEsc(ex.wpm)} | <b>Rule:</b> ${sjuEsc(ex.rule)}</p>
+        <p>Practice Passage #1 to #5,00,000 with live WPM speedometer, accuracy health bar, mechanical keyboard sound and instant PASS/FAIL qualification result.</p>
+        <a class="ssr-btn" href="/typing-wall.html">🚀 Launch ${sjuEsc(ex.name)} Now →</a>
+      </div>`
+  });
+  res.set("Cache-Control", "public, max-age=1800").type("text/html").send(html);
+});
+
+// 4. Clean SSR Job Detail Page (/job/:id) with JobPosting Schema
+app.get("/job/:id", (req, res) => {
+  const id = String(req.params.id || "");
+  const payload = readJobsPayload();
+  const job = (payload.jobs || []).find((j) => j.id === id);
+  if (!job) return res.redirect("/");
+  const jpSchema = `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: job.title,
+    description: job.description || job.title,
+    datePosted: String(job.updatedAt || "2026-12-12").slice(0, 10),
+    hiringOrganization: { "@type": "Organization", name: job.organization || "Government of India" },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressRegion: job.region || "India", addressCountry: "IN" } }
+  })}</script>`;
+  const html = renderSsrShell({
+    title: `${job.title} | Sarkari Jobs Fast`,
+    desc: `${job.title} — Qualification: ${job.qualification || "Check Notice"}, Age: ${job.ageLimit || "As per rules"}, Fee: ${job.applicationFee || "Check Notice"}, Last Date: ${job.lastDate || "Active"}.`,
+    canonicalPath: `/job/${encodeURIComponent(job.id)}`,
+    h1: job.title,
+    subtitle: `${job.organization || ""} • ${job.region || "All India"} • Status: ${job.badge || job.type || "Active"}`,
+    extraSchema: jpSchema,
+    bodyHtml: `
+      <div class="ssr-card">
+        <p style="font-size:14.5px;line-height:1.7">${sjuEsc(job.description || "")}</p>
+        <table style="width:100%;border-collapse:collapse;font-size:14px;margin:14px 0">
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">Organization</td><td style="padding:8px;border:1px solid #e2e8f0">${sjuEsc(job.organization || "-")}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">State / Region</td><td style="padding:8px;border:1px solid #e2e8f0">${sjuEsc(job.region || "All India")}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">Qualification</td><td style="padding:8px;border:1px solid #e2e8f0">${sjuEsc(job.qualification || "Check Official Notice")}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">Total Vacancies</td><td style="padding:8px;border:1px solid #e2e8f0">${sjuEsc(job.vacancies || job.totalPosts || "See Notice")}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">Age Limit</td><td style="padding:8px;border:1px solid #e2e8f0">${sjuEsc(job.ageLimit || "As per Rules")}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">Application Fee</td><td style="padding:8px;border:1px solid #e2e8f0">${sjuEsc(job.applicationFee || "Check Notice")}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">Last Date</td><td style="padding:8px;border:1px solid #e2e8f0"><b>${sjuEsc(job.lastDate || "Active")}</b></td></tr>
+          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:700">Exam Date</td><td style="padding:8px;border:1px solid #e2e8f0">${sjuEsc(job.examDate || "As per Schedule")}</td></tr>
+        </table>
+        <a class="ssr-btn" href="${sjuEsc(job.applyUrl || job.officialUrl || "/")}" target="_blank" rel="noopener noreferrer">✅ Official Apply / Download Portal →</a>
+        <a class="ssr-btn" href="/mock-test.html">🧠 Free 100-Q Mock Test</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ Free Typing Practice</a>
+      </div>`
+  });
+  res.set("Cache-Control", "public, max-age=900").type("text/html").send(html);
+});
+
+const SJU_QUALIFICATIONS = [
+  { slug: "10th-pass", name: "10th Pass (Matriculation) Govt Jobs 2026–2027", kw: /10th|matric|8th|madhyamik/i, desc: "Active 10th pass central & state government jobs: SSC MTS, SSC GD, Railway Group D, Police Constable, Forest Guard, Tradesman & MTS." },
+  { slug: "12th-pass", name: "12th Pass (Intermediate / 10+2) Govt Jobs 2026–2027", kw: /12th|10\+2|inter|higher secondary/i, desc: "Active 12th pass jobs: SSC CHSL, UPSC NDA, UP Police Constable, UKSSSC Police, JKSSB, Clerk, LDC & Defence forms." },
+  { slug: "graduate", name: "Graduate / Degree Holder Govt Jobs 2026–2027", kw: /graduat|degree|b\.a|b\.sc|b\.com|any discipline/i, desc: "Active Graduate jobs: UPSC CDS/CSE, SSC CGL, RBI Grade A, SBI/IBPS PO & Clerk, BPSC AEDO, UPPSC PCS, UKSSSC Graduate & J&K Bank." },
+  { slug: "iti-diploma", name: "ITI & Diploma Technical Govt Jobs 2026–2027", kw: /iti|diploma|apprentice|trade|draftsman/i, desc: "Active ITI & Polytechnic Diploma jobs: Railway Apprentice, CSIR NML Technician, BHEL, NSC, UKSSSC Draftsman, CCL & IOCL Apprentice." },
+  { slug: "btech-engineering", name: "B.Tech / B.E / Junior Engineer (JE) Jobs 2026–2027", kw: /b\.tech|b\.e|engineer|mca/i, desc: "Active Engineering jobs: NHPC Trainee Engineer, BHEL Engineer, Bank of Baroda AI Engineer, SSC JE, JKSSB JE & Coast Guard Technical." },
+  { slug: "medical-nursing", name: "Medical, Nursing, Pharmacist & Paramedical Jobs", kw: /nurs|gnm|mbbs|pharm|medical|anm|midwifery/i, desc: "Active Health & Medical jobs: NLC Paramedical, SIHFW Rajasthan Nursing, Delhi DSHM Medical Officer & UPSSSC ANM." },
+  { slug: "post-graduate-bed", name: "Post Graduate (PG), B.Ed & Teaching Govt Jobs", kw: /post graduat|pg|b\.ed|d\.el\.ed|net|tet|teacher|professor/i, desc: "Active Teaching & PG jobs: CBSE CTET, UPTET, NTA UGC NET, KVS/NVS, SBI Rajbhasha Adhikari & University Faculty." }
+];
+
+const SJU_CATEGORIES = [
+  { slug: "ssc", name: "SSC Central Government Jobs & Exams 2026–2027", kw: /ssc/i },
+  { slug: "railway", name: "Indian Railways (RRB / RRC) Jobs & Admit Cards", kw: /railway|rrb|rrc/i },
+  { slug: "banking", name: "Banking Govt Jobs (RBI, SBI, IBPS, BOB, J&K Bank)", kw: /bank|rbi|sbi|ibps/i },
+  { slug: "defence", name: "Defence & Paramilitary Jobs (Army, Air Force, Navy, Coast Guard, BSF, CRPF)", kw: /defence|army|air force|navy|coast guard|bsf|crpf|ssb|cisf|assam rifles|nda|cds/i },
+  { slug: "police", name: "All-India State Police Constable & SI Recruitment", kw: /police|constable|sub.?inspector/i },
+  { slug: "upsc", name: "UPSC Exams, Forms, Admit Cards & Results", kw: /upsc/i },
+  { slug: "jkssb", name: "JKSSB & Jammu & Kashmir UT/District Cadre Jobs", kw: /jkssb|jammu|kashmir|j&k/i },
+  { slug: "teaching", name: "Teaching, TET, CTET, UGC NET & KVS/NVS Exams", kw: /teach|tet|ctet|net|kvs|nvs|professor/i },
+  { slug: "psu-technical", name: "PSU & Technical Govt Jobs (BHEL, NHPC, NLC, CSIR, NSC, IOCL)", kw: /psu|bhel|nhpc|nlc|csir|nsc|iocl|nmdc|ecil|npc|rcf/i },
+  { slug: "court-judiciary", name: "High Court, Supreme Court & Judiciary Recruitment", kw: /court|judge|pcs-j|aibe|bar|law/i },
+  { slug: "apprentice", name: "Govt Apprentice Recruitment (No Exam / Merit Based)", kw: /apprentice/i },
+  { slug: "free-jobs", name: "Zero-Fee / Free Online Government Job Forms 2026–2027", kw: /₹0|free|no fee/i }
+];
+
+const SJU_SECTIONS = [
+  { slug: "latest-jobs", name: "Latest Active Govt Job Online Forms 2026–2027", type: "Job" },
+  { slug: "admit-card", name: "Latest Admit Cards & Exam City Slips 2026", type: "Admit Card" },
+  { slug: "results", name: "Latest Govt Exam Results & Merit Lists 2026", type: "Result" },
+  { slug: "answer-key", name: "Official Answer Keys & Response Sheets 2026", type: "Answer Key" },
+  { slug: "syllabus", name: "Official Exam Syllabus & Pattern PDFs 2026–2027", type: "Syllabus" },
+  { slug: "exam-dates", name: "Upcoming Govt Exam Dates & Calendars 2026–2027", type: "Exam Date" }
+];
+
+const SJU_DISTRICTS = [
+  // All 20 Districts of Jammu & Kashmir
+  { slug: "rajouri", name: "Rajouri", state: "Jammu and Kashmir" },
+  { slug: "jammu", name: "Jammu", state: "Jammu and Kashmir" },
+  { slug: "srinagar", name: "Srinagar", state: "Jammu and Kashmir" },
+  { slug: "poonch", name: "Poonch", state: "Jammu and Kashmir" },
+  { slug: "kathua", name: "Kathua", state: "Jammu and Kashmir" },
+  { slug: "samba", name: "Samba", state: "Jammu and Kashmir" },
+  { slug: "udhampur", name: "Udhampur", state: "Jammu and Kashmir" },
+  { slug: "reasi", name: "Reasi", state: "Jammu and Kashmir" },
+  { slug: "doda", name: "Doda", state: "Jammu and Kashmir" },
+  { slug: "kishtwar", name: "Kishtwar", state: "Jammu and Kashmir" },
+  { slug: "ramban", name: "Ramban", state: "Jammu and Kashmir" },
+  { slug: "baramulla", name: "Baramulla", state: "Jammu and Kashmir" },
+  { slug: "anantnag", name: "Anantnag", state: "Jammu and Kashmir" },
+  { slug: "pulwama", name: "Pulwama", state: "Jammu and Kashmir" },
+  { slug: "kupwara", name: "Kupwara", state: "Jammu and Kashmir" },
+  { slug: "budgam", name: "Budgam", state: "Jammu and Kashmir" },
+  { slug: "bandipora", name: "Bandipora", state: "Jammu and Kashmir" },
+  { slug: "ganderbal", name: "Ganderbal", state: "Jammu and Kashmir" },
+  { slug: "kulgam", name: "Kulgam", state: "Jammu and Kashmir" },
+  { slug: "shopian", name: "Shopian", state: "Jammu and Kashmir" },
+  // Major Indian Districts & Capitals
+  { slug: "new-delhi", name: "New Delhi", state: "Delhi" },
+  { slug: "lucknow", name: "Lucknow", state: "Uttar Pradesh" },
+  { slug: "prayagraj", name: "Prayagraj", state: "Uttar Pradesh" },
+  { slug: "varanasi", name: "Varanasi", state: "Uttar Pradesh" },
+  { slug: "patna", name: "Patna", state: "Bihar" },
+  { slug: "jaipur", name: "Jaipur", state: "Rajasthan" },
+  { slug: "jodhpur", name: "Jodhpur", state: "Rajasthan" },
+  { slug: "bhopal", name: "Bhopal", state: "Madhya Pradesh" },
+  { slug: "indore", name: "Indore", state: "Madhya Pradesh" },
+  { slug: "dehradun", name: "Dehradun", state: "Uttarakhand" },
+  { slug: "shimla", name: "Shimla", state: "Himachal Pradesh" },
+  { slug: "chandigarh-city", name: "Chandigarh", state: "Chandigarh" },
+  { slug: "ludhiana", name: "Ludhiana", state: "Punjab" },
+  { slug: "gurugram", name: "Gurugram", state: "Haryana" },
+  { slug: "ahmedabad", name: "Ahmedabad", state: "Gujarat" },
+  { slug: "mumbai", name: "Mumbai", state: "Maharashtra" },
+  { slug: "pune", name: "Pune", state: "Maharashtra" },
+  { slug: "bengaluru", name: "Bengaluru", state: "Karnataka" },
+  { slug: "chennai", name: "Chennai", state: "Tamil Nadu" },
+  { slug: "hyderabad", name: "Hyderabad", state: "Telangana" },
+  { slug: "kolkata", name: "Kolkata", state: "West Bengal" },
+  { slug: "ranchi", name: "Ranchi", state: "Jharkhand" },
+  { slug: "raipur", name: "Raipur", state: "Chhattisgarh" },
+  { slug: "bhubaneswar", name: "Bhubaneswar", state: "Odisha" },
+  { slug: "guwahati", name: "Guwahati", state: "Assam" }
+];
+
+function getActiveSsrJobs() {
+  const payload = readJobsPayload();
+  return (payload.jobs || []).filter(
+    (j) => (!j.status || j.status === "published" || j.status === "Active") && !isJobExpired(j)
+  );
+}
+
+function renderJobCardsHtml(list) {
+  if (!list.length) return `<p>Explore all active notifications on <a href="/" style="color:#155eef;font-weight:700">Sarkari Jobs Fast Home</a>.</p>`;
+  return list.slice(0, 40).map((j) => `
+    <a class="ssr-job" href="/job/${encodeURIComponent(j.id)}">
+      <div><b>${sjuEsc(j.title)}</b><div style="font-size:12px;color:#64748b;margin-top:3px">${sjuEsc(j.region || "All India")} • ${sjuEsc(j.qualification || "Check Notice")} • Fee: ${sjuEsc(j.applicationFee || "Check Notice")} • Last Date: ${sjuEsc(j.lastDate || "Active")}</div></div>
+      <span class="ssr-tag">${sjuEsc(j.badge || j.type || "Active")}</span>
+    </a>`).join("");
+}
+
+// 5. Qualification-wise SEO Pages (/qualification/:slug)
+app.get("/qualification/:slug", (req, res) => {
+  const qObj = SJU_QUALIFICATIONS.find((x) => x.slug === String(req.params.slug || "").toLowerCase());
+  if (!qObj) return res.redirect("/");
+  const matched = getActiveSsrJobs().filter((j) => qObj.kw.test(`${j.qualification || ""} ${j.title || ""} ${j.description || ""}`));
+  const html = renderSsrShell({
+    title: `${qObj.name} | Sarkari Jobs Fast`,
+    desc: qObj.desc,
+    canonicalPath: `/qualification/${qObj.slug}`,
+    h1: qObj.name,
+    subtitle: qObj.desc,
+    bodyHtml: `
+      <div class="ssr-card">
+        <a class="ssr-btn" href="/mock-test.html">🧠 Free 100-Q CBT Mock Tests</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ 5,00,000+ Exam Typing Passages</a>
+        <a class="ssr-btn" href="/all-pages">📂 View All Pages Directory</a>
+      </div>
+      <div class="ssr-card"><h2>🔴 Active ${sjuEsc(qObj.name)} (${matched.length})</h2>${renderJobCardsHtml(matched)}</div>`
+  });
+  res.set("Cache-Control", "public, max-age=900").type("text/html").send(html);
+});
+
+// 6. Category / Department SEO Pages (/category/:slug)
+app.get("/category/:slug", (req, res) => {
+  const cObj = SJU_CATEGORIES.find((x) => x.slug === String(req.params.slug || "").toLowerCase());
+  if (!cObj) return res.redirect("/");
+  const matched = getActiveSsrJobs().filter((j) => cObj.kw.test(`${j.category || ""} ${j.organization || ""} ${j.title || ""} ${j.applicationFee || ""} ${j.region || ""}`));
+  const html = renderSsrShell({
+    title: `${cObj.name} | Sarkari Jobs Fast`,
+    desc: `Verified live updates for ${cObj.name} — active forms, admit cards, results, 100-Q mock tests & typing practice on Sarkari Jobs Fast.`,
+    canonicalPath: `/category/${cObj.slug}`,
+    h1: cObj.name,
+    subtitle: `Direct official .gov.in notifications, fee details, age limit, qualification, mock tests and typing practice for ${cObj.name}.`,
+    bodyHtml: `
+      <div class="ssr-card">
+        <a class="ssr-btn" href="/mock-test.html">🧠 10,000+ Free Mock Tests</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ Typing Pro v3</a>
+        <a class="ssr-btn" href="/all-pages">📂 All Pages Directory</a>
+      </div>
+      <div class="ssr-card"><h2>🔴 Active Updates (${matched.length})</h2>${renderJobCardsHtml(matched)}</div>`
+  });
+  res.set("Cache-Control", "public, max-age=900").type("text/html").send(html);
+});
+
+// 7. Section SEO Pages (/section/:slug)
+app.get("/section/:slug", (req, res) => {
+  const sObj = SJU_SECTIONS.find((x) => x.slug === String(req.params.slug || "").toLowerCase());
+  if (!sObj) return res.redirect("/");
+  const matched = getActiveSsrJobs().filter((j) => j.type === sObj.type);
+  const html = renderSsrShell({
+    title: `${sObj.name} | Sarkari Jobs Fast`,
+    desc: `Browse all live ${sObj.name} across All India and all 36 States/UTs on Sarkari Jobs Fast.`,
+    canonicalPath: `/section/${sObj.slug}`,
+    h1: sObj.name,
+    subtitle: `Auto-updated daily with expired deadlines automatically removed — 100% free & verified official links.`,
+    bodyHtml: `<div class="ssr-card"><h2>🔴 Live ${sjuEsc(sObj.name)} (${matched.length})</h2>${renderJobCardsHtml(matched)}</div>`
+  });
+  res.set("Cache-Control", "public, max-age=900").type("text/html").send(html);
+});
+
+// 8. District Cadre SEO Pages (/district/:slug)
+app.get("/district/:slug", (req, res) => {
+  const dObj = SJU_DISTRICTS.find((x) => x.slug === String(req.params.slug || "").toLowerCase());
+  if (!dObj) return res.redirect("/");
+  const stSlug = sjuSlug(dObj.state);
+  const matched = getActiveSsrJobs().filter((j) => sjuSlug(j.region) === stSlug || j.region === "All India");
+  const html = renderSsrShell({
+    title: `${dObj.name} (${dObj.state}) Govt Jobs 2026–2027 & District Cadre | Sarkari Jobs Fast`,
+    desc: `Latest ${dObj.name} district government jobs, ${dObj.state} state vacancies, admit cards, results, 100-Q mock tests & typing practice on Sarkari Jobs Fast.`,
+    canonicalPath: `/district/${dObj.slug}`,
+    h1: `${dObj.name} District & ${dObj.state} Live Govt Jobs (2026–2027)`,
+    subtitle: `Active District Cadre, ${dObj.state} State Board & All-India recruitments eligible for candidates from ${dObj.name}.`,
+    bodyHtml: `
+      <div class="ssr-card">
+        <a class="ssr-btn" href="/state/${stSlug}">🏛️ All ${sjuEsc(dObj.state)} Jobs</a>
+        <a class="ssr-btn" href="/mock-test.html">🧠 Free 100-Q Mock Tests</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ Free 35 WPM Typing Test</a>
+      </div>
+      <div class="ssr-card"><h2>🔴 Active Jobs for ${sjuEsc(dObj.name)}, ${sjuEsc(dObj.state)} (${matched.length})</h2>${renderJobCardsHtml(matched)}</div>`
+  });
+  res.set("Cache-Control", "public, max-age=900").type("text/html").send(html);
+});
+
+// 9. Complete All-Pages HTML Directory (/all-pages) — Supercharges Googlebot Crawl!
+app.get("/all-pages", (req, res) => {
+  const presets = Object.keys(questionEngine.REAL_EXAM_PRESETS || {});
+  const html = renderSsrShell({
+    title: "All Pages Directory — States, Districts, Qualifications, 60+ Mock Exams & 21 Typing Exams | Sarkari Jobs Fast",
+    desc: "Complete directory of Sarkari Jobs Fast: all 36 States & UTs, 45 major districts, qualification-wise jobs, 60+ exam mock test hubs & 21 official typing exam pages.",
+    canonicalPath: "/all-pages",
+    h1: "Sarkari Jobs Fast — Complete All-India Directory (450+ Live Pages)",
+    subtitle: "1-Click access to every State, District, Qualification, Department, 10,000+ Mock Test Exam & 5,00,000+ Typing Exam page.",
+    bodyHtml: `
+      <div class="ssr-card"><h2>🎓 Jobs by Qualification</h2><div class="ssr-links">${SJU_QUALIFICATIONS.map(q => `<a href="/qualification/${q.slug}">${sjuEsc(q.name)}</a>`).join("")}</div></div>
+      <div class="ssr-card"><h2>🏛️ Jobs by Department / Category</h2><div class="ssr-links">${SJU_CATEGORIES.map(c => `<a href="/category/${c.slug}">${sjuEsc(c.name)}</a>`).join("")}</div></div>
+      <div class="ssr-card"><h2>📌 Quick Sections</h2><div class="ssr-links">${SJU_SECTIONS.map(s => `<a href="/section/${s.slug}">${sjuEsc(s.name)}</a>`).join("")}</div></div>
+      <div class="ssr-card"><h2>⌨️ All 21 Official Exam Typing Pages (5,00,000+ Passages)</h2><div class="ssr-links">${SJU_TYPING_EXAMS.map(e => `<a href="/typing-exam/${e.slug}">${sjuEsc(e.name)} (${e.wpm})</a>`).join("")}</div></div>
+      <div class="ssr-card"><h2>🧠 All 60+ Exam Mock Test Pages (10,000 Sets Each)</h2><div class="ssr-links">${presets.map(k => `<a href="/exam/${sjuSlug(k)}">${sjuEsc(k)} Mock Test</a>`).join("")}</div></div>
+      <div class="ssr-card"><h2>🗺️ All 28 States &amp; 8 UTs Job Pages</h2><div class="ssr-links">${SJU_REGIONS_36.map(r => `<a href="/state/${sjuSlug(r)}">${sjuEsc(r)} Jobs</a>`).join("")}</div></div>
+      <div class="ssr-card"><h2>📍 J&amp;K (All 20 Districts) &amp; Major Indian Districts</h2><div class="ssr-links">${SJU_DISTRICTS.map(d => `<a href="/district/${d.slug}">${sjuEsc(d.name)} (${sjuEsc(d.state)})</a>`).join("")}</div></div>`
+  });
+  res.set("Cache-Control", "public, max-age=1800").type("text/html").send(html);
+});
+
+// ==================== END v4.5 PRO SSR SEO PAGES ENGINE ====================
 
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
