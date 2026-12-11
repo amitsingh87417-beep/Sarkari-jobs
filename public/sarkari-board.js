@@ -21,7 +21,7 @@
   }
 
   const BOXES = [
-    { id: "new-update", title: "Latest Highlights", icon: "⚡", theme: "emerald", match: (j, idx) => j.section === "New Update" || (!j.section && idx < 18) },
+    { id: "new-update", title: "Latest Highlights", icon: "⚡", theme: "emerald", match: (j, idx) => j.section === "New Update" || idx < 18 || /New|Hot|Mega|Live|Out/i.test(j.badge || "") },
     { id: "admit-card", title: "Admit Cards & City Slip", icon: "🎫", theme: "indigo", match: (j) => j.section === "Admit Card" || j.type === "Admit Card" },
     { id: "top-online-form", title: "Top Online Forms", icon: "📝", theme: "royal", match: (j) => j.section === "Top Online Form" || (!j.section && j.type === "Job" && /SSC|JKSSB|UPSC|Railway|Banking|Defence|Police|Teaching|Clerical/i.test(`${j.category} ${j.organization}`)) },
     { id: "other-online-form", title: "More Vacancies", icon: "📋", theme: "slate", match: (j) => j.section === "Other Online Form" || (!j.section && j.type === "Job" && !/Admission|Scholarship|Outsourcing|Certificate/i.test(`${j.category} ${j.section || ""}`)) },
@@ -155,7 +155,7 @@
       const quickBar = `
         <div class="sb-announce">
           <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;flex-wrap:wrap">
-            <span class="sb-ver">${esc(settings.versionLabel || "v1.0")}</span>
+            <span class="sb-ver">${esc(settings.versionLabel || "v3.2 Pro")}</span>
             <span>${esc(settings.announcement)}</span>
           </div>
           <div class="sb-ticker-ctrls">

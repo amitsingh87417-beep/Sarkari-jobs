@@ -79,3 +79,44 @@
 @keyframes sjuMarqueeLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes sjuMarqueeRight{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
 @media(max-width:620px){.sb-marquee-card{width:210px;min-height:86px}}
+
+
+/* ==================== v3.2 PRO DESKTOP & MOBILE LAYOUT POLISH ==================== */
+.sb-grid, .board-grid {
+  align-items: start !important;
+}
+.sb-box, .sb-card {
+  height: auto !important;
+  align-self: start !important;
+}
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+@media (min-width: 901px) {
+  .topbar {
+    padding: 0 max(3vw, 20px);
+  }
+  .topbar nav a {
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 900px) {
+  .sb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+@media (max-width: 640px) {
+  .sb-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .topbar nav {
+    gap: 10px;
+  }
+}
