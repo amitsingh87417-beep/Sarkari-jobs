@@ -779,7 +779,7 @@ const SITE_SETTINGS_FILE = path.join(DATA_DIR, "site-settings.json");
 function readSiteSettings() {
   return readJson(SITE_SETTINGS_FILE, {
     versionLabel: "v1.0",
-    announcement: "Welcome to Sarkari Job Universe v1.0 — Live Govt Jobs, Real CBT Mock Tests, Unlimited Practice Questions, Smart Mock Tests & 100-Q Hard PDFs & Typing Pro!",
+    announcement: "Welcome to Sarkari Jobs Fast — Live Govt Jobs, Real CBT Mock Tests, Unlimited Practice Questions, Smart Mock Tests & 100-Q Hard PDFs & Typing Pro!",
     whatsappUrl: "https://api.whatsapp.com/send?text=Check%20Sarkari%20Job%20Universe%20for%20Latest%20Govt%20Jobs%2C%20Admit%20Cards%20%26%20Free%20Mock%20Tests",
     telegramUrl: "https://t.me/",
     contactEmail: "sarkarjob5417@gmail.com"
@@ -1901,8 +1901,8 @@ function renderSsrShell({ title, desc, canonicalPath, h1, subtitle, bodyHtml, ex
       <a href="/">Home</a>
       <a href="/all-india-jobs.html">All India Jobs</a>
       <a href="/jk-jobs.html">J&amp;K Jobs</a>
-      <a href="/mock-test.html">10,000 Mock Tests</a>
-      <a href="/typing-wall.html">5L Typing Pro</a>
+      <a href="/mock-test.html">CBT Mock Tests</a>
+      <a href="/typing-wall.html">Typing Pro</a>
       <a href="/about.html">About</a>
     </nav>
   </header>
@@ -1954,7 +1954,7 @@ app.get("/state/:slug", (req, res) => {
     bodyHtml: `
       <div class="ssr-card">
         <a class="ssr-btn" href="/mock-test.html">🧠 Start ${sjuEsc(region)} 100-Q Mock Test</a>
-        <a class="ssr-btn" href="/typing-wall.html">⌨️ 5,00,000+ Exam Typing Test</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ Auto Exam Typing Test</a>
         <a class="ssr-btn" href="/papers.html">📄 Download 100-Q Hard PDFs</a>
       </div>
       <div class="ssr-card"><h2>🔴 Active ${sjuEsc(region)} &amp; All-India Updates (${matched.length})</h2>${listHtml}</div>`
@@ -1971,16 +1971,16 @@ app.get("/exam/:slug", (req, res) => {
   const p = presets[examKey];
   const secList = (p.sections || []).map(([n, c]) => `<li><b>${sjuEsc(n)}:</b> ${c} Questions</li>`).join("");
   const html = renderSsrShell({
-    title: `${examKey} Free 100-Question Mock Tests (10,000 Sets) | Sarkari Jobs Fast`,
+    title: `${examKey} Free 100-Question Mock Tests (Auto CBT Generator) | Sarkari Jobs Fast`,
     desc: `Attempt 10,000+ free ${examKey} CBT mock tests (${p.total} Questions, ${p.durationMin} Mins, -${p.negative} negative marking) in English & Hindi on Sarkari Jobs Fast.`,
     canonicalPath: `/exam/${slug}`,
-    h1: `${examKey} — 10,000+ Free Real CBT Mock Tests (Latest Pattern)`,
+    h1: `${examKey} — Free Real CBT Mock Tests (Auto Generator) (Latest Pattern)`,
     subtitle: `${p.title} • ${p.total} Questions • ${p.durationMin} Minutes • Negative Marking: -${p.negative} • English & Hindi Medium.`,
     bodyHtml: `
       <div class="ssr-card">
         <h2>📋 Official Exam Pattern (${sjuEsc(examKey)})</h2>
         <ul>${secList}</ul>
-        <a class="ssr-btn" href="/mock-test.html">🚀 Start ${sjuEsc(examKey)} Mock Test Set #1–#10,000</a>
+        <a class="ssr-btn" href="/mock-test.html">🚀 Start ${sjuEsc(examKey)} Mock Test Auto 100-Q Test</a>
         <a class="ssr-btn" href="/typing-wall.html">⌨️ Practice Exam Typing</a>
       </div>`
   });
@@ -1993,8 +1993,8 @@ app.get("/typing-exam/:slug", (req, res) => {
   const ex = SJU_TYPING_EXAMS.find((e) => e.slug === slug);
   if (!ex) return res.redirect("/typing-wall.html");
   const html = renderSsrShell({
-    title: `${ex.name} (${ex.wpm}) — 5,00,000+ Free Passages | Sarkari Jobs Fast`,
-    desc: `Free online ${ex.name} simulator with 5,00,000+ real exam passages, ${ex.wpm} target gauge, accuracy checker & qualification verdict on Sarkari Jobs Fast.`,
+    title: `${ex.name} (${ex.wpm}) — Auto Exam Passages | Sarkari Jobs Fast`,
+    desc: `Free online ${ex.name} simulator with auto-generated real exam passages, ${ex.wpm} target gauge, accuracy checker & qualification verdict on Sarkari Jobs Fast.`,
     canonicalPath: `/typing-exam/${slug}`,
     h1: `${ex.name} — 5,00,000+ Real Exam Passages`,
     subtitle: `Official Qualification Standard: ${ex.wpm} • ${ex.rule}`,
@@ -2002,7 +2002,7 @@ app.get("/typing-exam/:slug", (req, res) => {
       <div class="ssr-card">
         <h2>⌨️ Qualification Rules &amp; Free Simulator</h2>
         <p><b>Target Speed:</b> ${sjuEsc(ex.wpm)} | <b>Rule:</b> ${sjuEsc(ex.rule)}</p>
-        <p>Practice Passage #1 to #5,00,000 with live WPM speedometer, accuracy health bar, mechanical keyboard sound and instant PASS/FAIL qualification result.</p>
+        <p>Practice fresh auto-generated exam passages with live WPM speedometer, accuracy health bar, mechanical keyboard sound and instant PASS/FAIL qualification result.</p>
         <a class="ssr-btn" href="/typing-wall.html">🚀 Launch ${sjuEsc(ex.name)} Now →</a>
       </div>`
   });
@@ -2166,7 +2166,7 @@ app.get("/qualification/:slug", (req, res) => {
     bodyHtml: `
       <div class="ssr-card">
         <a class="ssr-btn" href="/mock-test.html">🧠 Free 100-Q CBT Mock Tests</a>
-        <a class="ssr-btn" href="/typing-wall.html">⌨️ 5,00,000+ Exam Typing Passages</a>
+        <a class="ssr-btn" href="/typing-wall.html">⌨️ Auto Exam Typing Passages</a>
         <a class="ssr-btn" href="/all-pages">📂 View All Pages Directory</a>
       </div>
       <div class="ssr-card"><h2>🔴 Active ${sjuEsc(qObj.name)} (${matched.length})</h2>${renderJobCardsHtml(matched)}</div>`
@@ -2187,7 +2187,7 @@ app.get("/category/:slug", (req, res) => {
     subtitle: `Direct official .gov.in notifications, fee details, age limit, qualification, mock tests and typing practice for ${cObj.name}.`,
     bodyHtml: `
       <div class="ssr-card">
-        <a class="ssr-btn" href="/mock-test.html">🧠 10,000+ Free Mock Tests</a>
+        <a class="ssr-btn" href="/mock-test.html">🧠 Free CBT Mock Tests</a>
         <a class="ssr-btn" href="/typing-wall.html">⌨️ Typing Pro v3</a>
         <a class="ssr-btn" href="/all-pages">📂 All Pages Directory</a>
       </div>
@@ -2249,7 +2249,7 @@ app.get("/all-pages", (req, res) => {
       <div class="ssr-card"><h2>🏛️ Jobs by Department / Category</h2><div class="ssr-links">${SJU_CATEGORIES.map(c => `<a href="/category/${c.slug}">${sjuEsc(c.name)}</a>`).join("")}</div></div>
       <div class="ssr-card"><h2>📌 Quick Sections</h2><div class="ssr-links">${SJU_SECTIONS.map(s => `<a href="/section/${s.slug}">${sjuEsc(s.name)}</a>`).join("")}</div></div>
       <div class="ssr-card"><h2>⌨️ All 21 Official Exam Typing Pages (5,00,000+ Passages)</h2><div class="ssr-links">${SJU_TYPING_EXAMS.map(e => `<a href="/typing-exam/${e.slug}">${sjuEsc(e.name)} (${e.wpm})</a>`).join("")}</div></div>
-      <div class="ssr-card"><h2>🧠 All 60+ Exam Mock Test Pages (10,000 Sets Each)</h2><div class="ssr-links">${presets.map(k => `<a href="/exam/${sjuSlug(k)}">${sjuEsc(k)} Mock Test</a>`).join("")}</div></div>
+      <div class="ssr-card"><h2>🧠 All 60+ Exam Mock Test Pages (Auto 100-Q Generator)</h2><div class="ssr-links">${presets.map(k => `<a href="/exam/${sjuSlug(k)}">${sjuEsc(k)} Mock Test</a>`).join("")}</div></div>
       <div class="ssr-card"><h2>🗺️ All 28 States &amp; 8 UTs Job Pages</h2><div class="ssr-links">${SJU_REGIONS_36.map(r => `<a href="/state/${sjuSlug(r)}">${sjuEsc(r)} Jobs</a>`).join("")}</div></div>
       <div class="ssr-card"><h2>📍 J&amp;K (All 20 Districts) &amp; Major Indian Districts</h2><div class="ssr-links">${SJU_DISTRICTS.map(d => `<a href="/district/${d.slug}">${sjuEsc(d.name)} (${sjuEsc(d.state)})</a>`).join("")}</div></div>`
   });
