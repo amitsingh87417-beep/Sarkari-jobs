@@ -4,16 +4,16 @@
   window.__sjuTypingAdvBar = true;
 
   const css = `
-    .tp-adv-bar{background:linear-gradient(130deg,#0f172a 0%,#1e293b 55%,#0f4c5c 100%);color:#f8fafc;border:1px solid rgba(56,189,248,.28);border-radius:16px;padding:14px 16px;margin-bottom:16px;box-shadow:0 12px 28px rgba(15,23,42,.18)}
+    .tp-adv-bar{background:var(--tw-card,#ffffff);color:var(--tw-text,#0f172a);border:1.5px solid var(--tw-border,#dce4f0);border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
     .tp-adv-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-    .tp-adv-title{font-size:13px;font-weight:800;letter-spacing:.3px;color:#38bdf8;display:flex;align-items:center;gap:7px}
+    .tp-adv-title{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--tw-accent,#155eef);display:flex;align-items:center;gap:7px}
     .tp-adv-presets{display:flex;flex-wrap:wrap;gap:6px}
-    .tp-preset-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#e2e8f0;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s}
+    .tp-preset-btn{border:1px solid var(--tw-border,#cbd5e1);background:var(--tw-soft,#f1f5f9);color:var(--tw-text,#0f172a);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s}
     .tp-preset-btn.active,.tp-preset-btn:hover{background:#2563eb;border-color:#60a5fa;color:#fff}
     .tp-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-    .tp-meter{background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px 12px}
-    .tp-meter-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#cbd5e1;margin-bottom:6px}
-    .tp-meter-val{font-size:14px;font-weight:800;color:#fff}
+    .tp-meter{background:var(--tw-soft,#f8fafc);border:1px solid var(--tw-border,#e2e8f0);border-radius:12px;padding:9px 12px}
+    .tp-meter-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:var(--tw-muted,#475569);margin-bottom:6px}
+    .tp-meter-val{font-size:14px;font-weight:800;color:var(--tw-text,#0f172a)}
     .tp-track{height:8px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden}
     .tp-fill{height:100%;width:0%;border-radius:999px;transition:width .25s ease,background .25s ease}
     .tp-fill-wpm{background:linear-gradient(90deg,#3b82f6,#06b6d4,#10b981)}
@@ -35,7 +35,7 @@
   adv.id = "tpAdvanceBar";
   adv.innerHTML = `
     <div class="tp-adv-top">
-      <div class="tp-adv-title">⚡ TYPING PRO v3.0 ADVANCE TELEMETRY BAR <span id="tpTargetTag" style="color:#6ee7b7;font-size:11px;font-weight:700">• Target: 35 WPM</span></div>
+      <div class="tp-adv-title">⚡ TYPING PRO v3.0 ADVANCE TELEMETRY BAR <span id="tpTargetTag" style="color:#059669;font-size:11px;font-weight:700">• Target: 35 WPM</span></div>
       <div class="tp-adv-presets">
         <button type="button" class="tp-preset-btn active" data-wpm="35" data-label="SSC CHSL / JKSSB (35 WPM)">SSC CHSL 35</button>
         <button type="button" class="tp-preset-btn" data-wpm="27" data-label="SSC CGL (27 WPM)">SSC CGL 27</button>

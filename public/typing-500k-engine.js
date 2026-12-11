@@ -126,18 +126,20 @@
 
   // Build sleek UI panel on typing-wall.html
   const css = `
-    .t500-card{background:linear-gradient(135deg,#0b1220,#172554 55%,#0e7490);color:#f8fafc;border-radius:18px;padding:18px;margin-bottom:16px;border:1px solid rgba(56,189,248,.35);box-shadow:0 14px 30px rgba(15,23,42,.2)}
+    .t500-card{background:var(--tw-card,#ffffff);color:var(--tw-text,#0f172a);border-radius:18px;padding:18px;margin-bottom:16px;border:1.5px solid var(--tw-border,#dce4f0);box-shadow:0 8px 24px rgba(15,23,42,.06)}
     .t500-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-    .t500-badge{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.5);color:#6ee7b7;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px}
+    .t500-sub{font-size:12.5px;color:var(--tw-muted,#64748b);margin-top:2px}
+    .t500-badge{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px}
     .t500-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px}
-    .t500-field{display:grid;gap:5px;font-size:12px;font-weight:700;color:#cbd5e1}
-    .t500-field select,.t500-field input{padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.75);color:#fff;font:inherit;font-size:13px}
+    .t500-field{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--tw-text,#0f172a)}
+    .t500-field select,.t500-field input{padding:10px 12px;border-radius:10px;border:1.5px solid var(--tw-border,#cbd5e1);background:var(--tw-card,#fff);color:var(--tw-text,#0f172a);font:inherit;font-size:13px}
     .t500-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
     .t500-btn{border:0;border-radius:10px;padding:10px 15px;font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s}
     .t500-btn:hover{transform:translateY(-1px)}
-    .t500-btn-go{background:linear-gradient(90deg,#10b981,#059669);color:#fff}
-    .t500-btn-rnd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff}
-    .t500-rule{margin-top:10px;font-size:12px;color:#bae6fd;background:rgba(15,23,42,.45);padding:9px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.22)}
+    .t500-btn-go{background:#155eef;color:#fff}
+    .t500-btn-rnd{background:var(--tw-soft,#eef4ff);border:1px solid var(--tw-border,#cbd5e1);color:var(--tw-text,#0f172a)}
+    .t500-rule{margin-top:10px;font-size:12px;color:var(--tw-text,#1e293b);background:var(--tw-soft,#f1f5f9);padding:9px 12px;border-radius:10px;border:1px solid var(--tw-border,#dce4f0)}
+    .t500-hidden{display:none!important}
   `;
   const st = document.createElement("style");
   st.textContent = css;
@@ -150,10 +152,10 @@
   panel.innerHTML = `
     <div class="t500-head">
       <div>
-        <div style="font-size:16px;font-weight:800">🏆 5,00,000+ Real Govt Exam Typing Passages (Qualification Wall)</div>
-        <div style="font-size:12px;color:#cbd5e1;margin-top:2px">Pick any Exam &amp; Passage #1 to #5,00,000 — exact official speed, error limit &amp; qualification check.</div>
+        <div style="font-size:16px;font-weight:800">🏆 ⚡ Auto Exam Passage Generator (Official Qualification Wall)</div>
+        <div class="t500-sub">Select your Govt Exam &amp; click Auto Generate for a fresh real-exam typing passage with official speed &amp; error rules.</div>
       </div>
-      <span class="t500-badge">5,00,000 PASSAGES LIVE • 100% FREE</span>
+      <span class="t500-badge">AUTO GENERATOR • 100% FREE</span>
     </div>
     <div class="t500-grid">
       <label class="t500-field">1. Select Govt Exam Qualification Standard
@@ -168,13 +170,13 @@
           <option value="hindi_30">Hindi Typing (Mangal / Inscript) — 30 WPM</option>
         </select>
       </label>
-      <label class="t500-field">2. Exam Passage Number (1 to 5,00,000)
-        <input id="t500Num" type="number" min="1" max="500000" value="1001" placeholder="Enter 1 – 500000">
+      <label class="t500-field">2. Passage Set Number (Optional)
+        <input id="t500Num" type="number" min="1" max="500000" value="1001" placeholder="Auto / Any Set #">
       </label>
     </div>
     <div class="t500-actions">
-      <button type="button" class="t500-btn t500-btn-go" id="t500LaunchBtn">🚀 Load &amp; Start Real Exam Passage</button>
-      <button type="button" class="t500-btn t500-btn-rnd" id="t500RandomBtn">🎲 Random Passage (1–5,00,000)</button>
+      <button type="button" class="t500-btn t500-btn-go" id="t500LaunchBtn">🚀 Start Exam Passage</button>
+      <button type="button" class="t500-btn t500-btn-rnd" id="t500RandomBtn">⚡ Auto Generate New Passage</button>
       <button type="button" class="t500-btn t500-btn-rnd" id="t500NextBtn">⏭ Next Passage (+1)</button>
     </div>
     <div class="t500-rule" id="t500RuleBox">📋 <b>SSC CHSL (10+2) Rule:</b> 1,750 key depressions in 10 mins (35 WPM, max 5% error for UR).</div>
@@ -221,6 +223,15 @@
     const cur = Number(document.getElementById("t500Num").value) || 1;
     launchRealPassage(cur >= 500000 ? 1 : cur + 1);
   });
+
+
+  // Auto-hide 500k selector panel while typing exam screen is active so text never clashes
+  function syncPanelVisibility() {
+    const examScr = document.getElementById("screenExam");
+    const examActive = examScr && !examScr.classList.contains("hidden") && examScr.offsetParent !== null;
+    panel.classList.toggle("t500-hidden", Boolean(examActive));
+  }
+  setInterval(syncPanelVisibility, 300);
 
   // Expose globally for other tools
   window.SJU_TYPING_500K = { generatePassage, EXAM_SPECS, totalPassages: 500000 };

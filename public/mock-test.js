@@ -187,7 +187,7 @@ document.querySelectorAll(".mode-tab").forEach((btn) => {
 $("#realSetup")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   stopTimer();
-  $("#testArea").innerHTML = '<div class="question-card">⚡ Building your Real CBT Exam Paper from 5,00,000+ Hard Question Engine…</div>';
+  $("#testArea").innerHTML = '<div class="question-card">⚡ Building your Real CBT Exam Paper from Smart Exam Question Engine…</div>';
   try {
     const r = await fetch("/api/mock-test/real-paper", {
       method: "POST",

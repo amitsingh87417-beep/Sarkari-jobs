@@ -72,7 +72,7 @@
     let allJobs = [];
     let settings = {
       versionLabel: "v1.0",
-      announcement: "Welcome to Sarkari Job Universe v1.0 — Latest Govt Jobs, Real CBT Mock Tests, Unlimited Practice Questions & Smart Mock Tests & Typing Pro!",
+      announcement: "Welcome to Sarkari Jobs Fast — Latest Govt Jobs, Real CBT Mock Tests, Unlimited Practice Questions & Smart Mock Tests & Typing Pro!",
       whatsappUrl: "https://api.whatsapp.com/send?text=Check%20Sarkari%20Job%20Universe",
       telegramUrl: "https://t.me/"
     };
