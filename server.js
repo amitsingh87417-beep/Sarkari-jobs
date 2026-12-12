@@ -210,9 +210,10 @@ function requireAdmin(req, res, next) {
 app.get("/api/health", (req, res) => res.json({ ok: true, service: "Sarkari Job Universe" }));
 
 app.get("/robots.txt", (req, res) => {
-  const base = (process.env.SITE_URL || "https://sarkari-jobs-fast.onrender.com").replace(/\/$/, "");
-  res.set("Cache-Control", "public, max-age=300").type("text/plain").send(
-    `User-agent: *\nAllow: /\n\nDisallow: /admin.html\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`
+  res.type("text/plain").send(
+    "User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /api/\nSitemap: " +
+      (process.env.SITE_URL || `${req.protocol}://${req.get("host")}`) +
+      "/sitemap.xml\n"
   );
 });
 
