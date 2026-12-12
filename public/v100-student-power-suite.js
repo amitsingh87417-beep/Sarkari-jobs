@@ -44,7 +44,7 @@
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px), 1fr));gap:14px;">
             <!-- 1. MY EXAM KIT -->
             <div style="background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px;">
               <div style="font-size:11px;font-weight:800;color:#fde047;margin-bottom:6px;">🎯 1. MY TARGET EXAM KIT</div>

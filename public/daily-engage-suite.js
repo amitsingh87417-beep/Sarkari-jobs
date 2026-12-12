@@ -84,7 +84,7 @@
                   <a href="${whatsappUrl("⏳ Live Sarkari Exam Countdown & Daily Hard Quiz dekho Sarkari Job Universe par!")}" target="_blank" rel="noopener" style="background:#22c55e;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;">📲 WhatsApp Share</a>
                 </div>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px), 1fr));gap:12px;">
                 ${countdowns.map(c => `
                   <div style="background:rgba(255,255,255,0.10);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:14px;">
                     <div style="font-size:11px;color:#bfdbfe;font-weight:700;">📅 ${esc(c.examDate)} • ${esc(c.tag || "Upcoming")}</div>
@@ -97,7 +97,7 @@
             </div>
           ` : ""}
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 310px), 1fr));gap:16px;">
             <div style="background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(15,23,42,0.05);">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
                 <span style="font-size:11px;font-weight:800;color:#155eef;background:#edf4ff;padding:4px 10px;border-radius:999px;">🏆 DAILY AUTO HARD QUIZ • ${cap.toLocaleString()}+ BANK</span>

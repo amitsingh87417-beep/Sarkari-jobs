@@ -130,7 +130,7 @@
     .t500-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
     .t500-sub{font-size:12.5px;color:var(--tw-muted,#64748b);margin-top:2px}
     .t500-badge{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px}
-    .t500-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px}
+    .t500-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 210px), 1fr));gap:10px;margin-bottom:12px}
     .t500-field{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--tw-text,#0f172a)}
     .t500-field select,.t500-field input{padding:10px 12px;border-radius:10px;border:1.5px solid var(--tw-border,#cbd5e1);background:var(--tw-card,#fff);color:var(--tw-text,#0f172a);font:inherit;font-size:13px}
     .t500-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

@@ -41,7 +41,7 @@
           </div>
 
           <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:15px;">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 170px), 1fr));gap:8px;margin-bottom:10px;">
               <select id="aewMode" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:12px;font-weight:700;">
                 <option value="solve" selected>Solve &amp; Explain Anything + 3 MCQs</option>
                 <option value="mcqs">Generate Unlimited Practice MCQs</option>

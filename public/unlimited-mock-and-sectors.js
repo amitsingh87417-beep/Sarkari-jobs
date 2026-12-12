@@ -71,7 +71,7 @@
           <!-- OFFICIAL SECTORS GRID -->
           <div style="margin-bottom:18px;">
             <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">🏛️ Major Government Job Sectors & Official Portals</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 230px), 1fr));gap:10px;">
               ${SECTORS.map(s => `
                 <a href="${esc(s.url)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px 13px;color:#0f172a;">
                   <div style="font-size:13px;font-weight:800;color:#155eef;">${esc(s.name)} ↗</div>

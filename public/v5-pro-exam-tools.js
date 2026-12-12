@@ -60,7 +60,7 @@
             <button type="button" id="v5PrintReportBtn" style="background:#0f2957;color:#fff;border:0;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;">🖨️ Print / Save Study Summary</button>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 310px), 1fr));gap:16px;">
             <!-- 1. DIGITAL OMR SHEET + NEGATIVE MARKING CALCULATOR -->
             <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;">
               <div style="font-size:11px;font-weight:800;color:#155eef;margin-bottom:4px;">📝 DIGITAL OMR SHEET & SCORE EVALUATOR</div>

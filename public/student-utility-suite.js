@@ -160,7 +160,7 @@
             <p style="margin:0;font-size:13px;color:#64748b;">Rozmarra ki zaroorat ke 4 fast tools — marksheets/notes ka PDF banayein, timer se padhein, percentage/age nikaalein aur pasandida PDFs save karein.</p>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px), 1fr));gap:16px;">
             <!-- 1. IMAGE TO PDF CONVERTER -->
             <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
               <div>

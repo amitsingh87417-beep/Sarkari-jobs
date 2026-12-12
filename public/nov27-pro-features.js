@@ -8,7 +8,7 @@
   container.innerHTML = `
     <style>
       #sju-nov27-pro-suite * { box-sizing: border-box; }
-      .sju-pro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+      .sju-pro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; align-items: start; }
       .sju-pro-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); }
       .sju-pro-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 14px; }
       .sju-pro-hdr h3 { margin: 0; font-size: 1.12rem; color: #0f172a; }

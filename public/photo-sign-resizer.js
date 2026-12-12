@@ -31,7 +31,7 @@
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px), 1fr));gap:18px;align-items:start;">
             <!-- LEFT: CONTROLS -->
             <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;padding:16px;display:grid;gap:11px;">
               <div>

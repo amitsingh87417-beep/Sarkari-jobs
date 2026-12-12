@@ -169,7 +169,7 @@ ${xrefPos}
 
       mount.innerHTML = `
         <section style="max-width:1160px;margin:24px auto;padding:0 16px;" id="ca-quiz-admit-tracker">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 320px), 1fr));gap:16px;">
 
             <!-- #1: DAILY CURRENT AFFAIRS & STATIC GK QUIZ -->
             <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:20px;padding:20px;box-shadow:0 12px 30px rgba(15,41,87,0.06);">

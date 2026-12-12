@@ -86,7 +86,7 @@
                 Is filter mein abhi koi current affair nahi mila.
               </div>
             ` : `
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 290px), 1fr));gap:14px;">
                 ${visible.map(item => `
                   <article style="border:1px solid ${item.isImportant ? "#bfdbfe" : "#e2e8f0"};background:${item.isImportant ? "#f8fbff" : "#ffffff"};border-radius:15px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
                     <div>

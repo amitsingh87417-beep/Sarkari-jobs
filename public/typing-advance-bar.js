@@ -10,7 +10,7 @@
     .tp-adv-presets{display:flex;flex-wrap:wrap;gap:6px}
     .tp-preset-btn{border:1px solid var(--tw-border,#cbd5e1);background:var(--tw-soft,#f1f5f9);color:var(--tw-text,#0f172a);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s}
     .tp-preset-btn.active,.tp-preset-btn:hover{background:#2563eb;border-color:#60a5fa;color:#fff}
-    .tp-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .tp-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 200px), 1fr));gap:12px}
     .tp-meter{background:var(--tw-soft,#f8fafc);border:1px solid var(--tw-border,#e2e8f0);border-radius:12px;padding:9px 12px}
     .tp-meter-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:var(--tw-muted,#475569);margin-bottom:6px}
     .tp-meter-val{font-size:14px;font-weight:800;color:var(--tw-text,#0f172a)}

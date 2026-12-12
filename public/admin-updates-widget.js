@@ -43,7 +43,7 @@
               </div>
               <span style="font-size:12px;color:#64748b;">Admin dwara seedha update kiya gaya</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px), 1fr));gap:12px;">
               ${cards.map(x => `
                 <div style="border:1px solid #e5eaf2;border-radius:13px;padding:14px;background:#f8fafc;display:flex;flex-direction:column;justify-content:space-between;">
                   <div>

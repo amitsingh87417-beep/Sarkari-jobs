@@ -47,7 +47,7 @@
             <p style="margin:0;font-size:13px;color:#64748b;">Apni <b>Date of Birth (DOB)</b> aur <b>Category</b> (General, EWS, OBC, SC, ST, RBA/ALC/OSC, Ex-Serviceman, PwBD) chunekar exam cut-off date ke hisaab se exact umar aur eligibility check karein.</p>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 290px), 1fr));gap:16px;">
             <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;padding:16px;display:grid;gap:10px;">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                 <div>
