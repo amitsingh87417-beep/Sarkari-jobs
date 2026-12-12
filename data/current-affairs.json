@@ -1,5 +1,29 @@
 [
   {
+    "id": "ca-2026-dec12-sagarmala",
+    "title": "Union Cabinet Approves Sagarmala 2.0 Programme Worth ₹8,872 Crore",
+    "summary": "The Union Cabinet approved Sagarmala 2.0 with an outlay of ₹8,872 crore to accelerate port-led development, coastal shipping, and maritime infrastructure modernization across India.",
+    "category": "National & Infrastructure",
+    "date": "2026-12-12",
+    "source": "PIB India",
+    "sourceUrl": "https://pib.gov.in/",
+    "isImportant": true,
+    "addedBy": "Admin",
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec12-isro-cryogenic",
+    "title": "ISRO Develops Three Indigenous Cryogenic Propulsion Systems for Heavy-Lift Missions",
+    "summary": "ISRO announced the indigenous development of three cryogenic propulsion systems to power India's next-generation heavy-lift launch vehicles and deep-space exploration missions.",
+    "category": "Science & Space",
+    "date": "2026-12-12",
+    "source": "ISRO / PIB India",
+    "sourceUrl": "https://www.isro.gov.in/",
+    "isImportant": true,
+    "addedBy": "Admin",
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
     "id": "ca-2026-dec12-01",
     "title": "International Universal Health Coverage (UHC) Day Observed on 12 December 2026",
     "summary": "12 December 2026 is observed globally as International Universal Health Coverage (UHC) Day, spotlighting India's Ayushman Bharat PM-JAY expansion, Jan Aushadhi Kendras, and digital health access under ABDM.",
