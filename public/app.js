@@ -97,26 +97,23 @@ const saved = () => {
 
 if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
-$("#menuBtn")?.addEventListener("click", (e) => {
-  e.stopPropagation();
-  const tb = document.querySelector(".topbar");
-  const open = tb?.classList.toggle("nav-open");
-  $("#menuBtn")?.setAttribute("aria-expanded", open ? "true" : "false");
+const _menuBtn = $("#menuBtn");
+const _topbar = document.querySelector(".topbar");
+_menuBtn?.addEventListener("click", () => {
+  const isOpen = _topbar?.classList.toggle("nav-open");
+  _menuBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  _menuBtn.textContent = isOpen ? "✕" : "☰";
 });
-
-document.querySelectorAll(".topbar nav a").forEach((a) => {
-  a.addEventListener("click", () => {
-    document.querySelector(".topbar")?.classList.remove("nav-open");
-    $("#menuBtn")?.setAttribute("aria-expanded", "false");
+document.querySelectorAll(".topbar nav a").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (_topbar?.classList.contains("nav-open")) {
+      _topbar.classList.remove("nav-open");
+      if (_menuBtn) {
+        _menuBtn.setAttribute("aria-expanded", "false");
+        _menuBtn.textContent = "☰";
+      }
+    }
   });
-});
-
-document.addEventListener("click", (e) => {
-  const tb = document.querySelector(".topbar");
-  if (tb && tb.classList.contains("nav-open") && !tb.contains(e.target)) {
-    tb.classList.remove("nav-open");
-    $("#menuBtn")?.setAttribute("aria-expanded", "false");
-  }
 });
 
 function formatUpdatedDate(val) {
