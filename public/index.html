@@ -49,12 +49,19 @@
 <link rel="stylesheet" href="/nexus-ui-theme.css">
 </head>
 <body>
-  <header class="topbar has-mobile-menu">
-    <a class="brand" href="/">
-      <span class="brandmark"><img src="/favicon-192x192.png" alt="Sarkari Jobs Fast" width="40" height="40"></span>
-      <span>Sarkari Jobs <b>Fast</b><small>ALL INDIA &amp; 36 STATES • LIVE</small></span>
-    </a>
-    <nav aria-label="Main navigation">
+  <header class="topbar has-mobile-menu nx-two-row-header">
+    <div class="nx-top-row">
+      <a class="brand" href="/">
+        <span class="brandmark"><img src="/favicon-192x192.png" alt="Sarkari Jobs Fast" width="40" height="40"></span>
+        <span>Sarkari Jobs <b>Fast</b><small>ALL INDIA &amp; 36 STATES • LIVE</small></span>
+      </a>
+      <div class="nx-top-actions">
+        <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="simple-en">Simple English</option><option value="simple-hi">सरल हिन्दी</option></select>
+        <a class="admin-link" href="/admin.html">Admin Login ↗</a>
+        <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav class="nx-nav-row" aria-label="Main navigation">
       <a href="#latest">Latest Jobs</a>
       <a href="#categories">Categories</a>
       <a href="#student-zone">Student Zone</a>
@@ -62,10 +69,7 @@
       <a href="/papers.html">PDF Papers</a>
       <a href="/student-hub.html">Student Hub</a>
       <a href="#sources">Official Sites</a>
-      <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="simple-en">Simple English</option><option value="simple-hi">सरल हिन्दी</option></select>
-      <a class="admin-link" href="/admin.html">Admin Login ↗</a>
     </nav>
-    <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   </header>
 
   <main>

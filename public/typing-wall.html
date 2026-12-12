@@ -749,18 +749,11 @@ body.tw-theme-black textarea, body.tw-theme-black input, body.tw-theme-black sel
 </header>
 
 <main class="tw-wrap">
-  <!-- STUDENT COLOR THEME BAR (DEFAULT: WHITE) -->
-  <div class="tw-color-bar" id="twColorBar">
-    <div class="tw-color-label">🎨 Typing Theme Color:</div>
-    <div class="tw-color-btns">
-      <button type="button" class="tw-cbtn active" data-tw-theme="white"><span class="tw-dot" style="background:#ffffff"></span>White (Default)</button>
-      <button type="button" class="tw-cbtn" data-tw-theme="cream"><span class="tw-dot" style="background:#fde68a"></span>Eye-Care</button>
-      <button type="button" class="tw-cbtn" data-tw-theme="blue"><span class="tw-dot" style="background:#93c5fd"></span>Sky Blue</button>
-      <button type="button" class="tw-cbtn" data-tw-theme="mint"><span class="tw-dot" style="background:#6ee7b7"></span>Mint Green</button>
-      <button type="button" class="tw-cbtn" data-tw-theme="lavender"><span class="tw-dot" style="background:#c4b5fd"></span>Lavender</button>
-      <button type="button" class="tw-cbtn" data-tw-theme="dark"><span class="tw-dot" style="background:#1e293b"></span>Dark Pro</button>
-      <button type="button" class="tw-cbtn" data-tw-theme="black"><span class="tw-dot" style="background:#000000"></span>Black</button>
-    </div>
+  
+  <!-- STUDENT 30-COLOR TYPING THEME BAR (DEFAULT: WHITE) -->
+  <div class="tw-color-bar" id="twColorBar" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;margin-bottom:14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 4px 14px rgba(15,23,42,0.05);">
+    <div class="tw-color-label" style="font-size:13px;font-weight:700;color:#1e293b;margin-right:4px;">🎨 Typing Color (30 Themes):</div>
+    <div class="tw-color-btns" id="tw30Btns" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"></div>
   </div>
 
   <!-- AUTO-SAVE & RESUME BANNER (Power-Cut / Refresh Safe) -->
@@ -1169,23 +1162,77 @@ body.tw-theme-black textarea, body.tw-theme-black input, body.tw-theme-black sel
 
 <script>
 (function() {
-  var themes = ['white', 'cream', 'blue', 'mint', 'lavender', 'dark', 'black'];
-  function applyTwTheme(t) {
-    themes.forEach(function(x) { document.body.classList.remove('tw-theme-' + x); });
-    document.body.classList.add('tw-theme-' + t);
-    var btns = document.querySelectorAll('.tw-cbtn');
-    btns.forEach(function(b) {
-      b.classList.toggle('active', b.getAttribute('data-tw-theme') === t);
+  var TW_COLORS = [
+    { id:'white',      name:'White (Default)', bg:'#ffffff', card:'#ffffff', dark:false },
+    { id:'pink',       name:'Pink',            bg:'#fce7f3', card:'#fff5fa', dark:false },
+    { id:'softpink',   name:'Soft Pink',       bg:'#fdf2f8', card:'#ffffff', dark:false },
+    { id:'rose',       name:'Rose',            bg:'#ffe4e6', card:'#fff5f6', dark:false },
+    { id:'coral',      name:'Light Coral',     bg:'#ffedd5', card:'#fff8f0', dark:false },
+    { id:'peach',      name:'Peach',           bg:'#fff7ed', card:'#fffcf7', dark:false },
+    { id:'apricot',    name:'Apricot',         bg:'#fef3c7', card:'#fffbeb', dark:false },
+    { id:'cream',      name:'Eye-Care Cream',  bg:'#fdf6e3', card:'#fffdf5', dark:false },
+    { id:'lemon',      name:'Soft Lemon',      bg:'#fefce8', card:'#ffffff', dark:false },
+    { id:'lime',       name:'Light Lime',      bg:'#f7fee7', card:'#fcfff5', dark:false },
+    { id:'mint',       name:'Mint Green',      bg:'#ecfdf5', card:'#f7fefb', dark:false },
+    { id:'emerald',    name:'Soft Emerald',    bg:'#d1fae5', card:'#ecfdf5', dark:false },
+    { id:'teal',       name:'Light Teal',      bg:'#f0fdfa', card:'#f8fffe', dark:false },
+    { id:'cyan',       name:'Soft Cyan',       bg:'#ecfeff', card:'#f7feff', dark:false },
+    { id:'sky',        name:'Sky Blue',        bg:'#e0f2fe', card:'#f4fbff', dark:false },
+    { id:'blue',       name:'Light Blue',      bg:'#eff6ff', card:'#f8fbff', dark:false },
+    { id:'periwinkle', name:'Periwinkle',      bg:'#e0e7ff', card:'#f5f7ff', dark:false },
+    { id:'indigo',     name:'Soft Indigo',     bg:'#eef2ff', card:'#f8f9ff', dark:false },
+    { id:'lavender',   name:'Lavender',        bg:'#f3e8ff', card:'#faf5ff', dark:false },
+    { id:'purple',     name:'Soft Purple',     bg:'#f5f3ff', card:'#fcfaff', dark:false },
+    { id:'fuchsia',    name:'Light Fuchsia',   bg:'#fae8ff', card:'#fdf4ff', dark:false },
+    { id:'silver',     name:'Cool Silver',     bg:'#f1f5f9', card:'#ffffff', dark:false },
+    { id:'stone',      name:'Warm Stone',      bg:'#f5f5f4', card:'#fafaf9', dark:false },
+    { id:'sand',       name:'Desert Sand',     bg:'#f5efe6', card:'#fcf9f4', dark:false },
+    { id:'darkslate',  name:'Dark Slate',      bg:'#0f172a', card:'#1e293b', dark:true },
+    { id:'navy',       name:'Dark Navy',       bg:'#070b14', card:'#11192d', dark:true },
+    { id:'darkpink',   name:'Dark Berry Pink', bg:'#2d0a1f', card:'#3f122d', dark:true },
+    { id:'darkpurple', name:'Dark Purple',     bg:'#1e1035', card:'#2c194a', dark:true },
+    { id:'darkforest', name:'Dark Forest',     bg:'#052e16', card:'#0c3f21', dark:true },
+    { id:'black',      name:'Pure Black',      bg:'#000000', card:'#0d0d0d', dark:true }
+  ];
+
+  function applyTwColor(id) {
+    var c = TW_COLORS.find(function(x){ return x.id === id; }) || TW_COLORS[0];
+    document.body.style.backgroundColor = c.bg;
+    document.body.style.color = c.dark ? '#f1f5f9' : '#18233b';
+    document.querySelectorAll('.tw-card, .tw-color-bar, .topbar').forEach(function(el) {
+      el.style.backgroundColor = c.card;
+      el.style.borderColor = c.dark ? '#334155' : '#e2e8f0';
+      el.style.color = c.dark ? '#f1f5f9' : '';
+    });
+    if (c.dark) {
+      document.body.classList.add('tw-theme-dark');
+    } else {
+      document.body.classList.remove('tw-theme-dark');
+    }
+    document.querySelectorAll('#tw30Btns .tw-sw').forEach(function(b) {
+      var active = b.getAttribute('data-twc') === c.id;
+      b.style.transform = active ? 'scale(1.18)' : 'scale(1)';
+      b.style.boxShadow = active ? '0 0 0 3px rgba(21,94,239,0.35)' : 'none';
+      b.style.borderColor = active ? '#155eef' : 'rgba(15,23,42,0.25)';
+    });
+  }
+
+  var box = document.getElementById('tw30Btns');
+  if (box) {
+    TW_COLORS.forEach(function(c) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tw-sw';
+      btn.setAttribute('data-twc', c.id);
+      btn.title = c.name;
+      btn.setAttribute('aria-label', c.name);
+      btn.style.cssText = 'width:24px;height:24px;border-radius:50%;border:2px solid rgba(15,23,42,0.25);background:' + c.bg + ';cursor:pointer;padding:0;transition:transform 0.15s ease;';
+      btn.addEventListener('click', function() { applyTwColor(c.id); });
+      box.appendChild(btn);
     });
   }
   // Always open in White by default
-  applyTwTheme('white');
-  document.addEventListener('click', function(e) {
-    var btn = e.target.closest('.tw-cbtn');
-    if (!btn) return;
-    var t = btn.getAttribute('data-tw-theme');
-    if (t) applyTwTheme(t);
-  });
+  applyTwColor('white');
 })();
 </script>
 

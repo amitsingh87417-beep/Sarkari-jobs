@@ -1,154 +1,158 @@
 /* =========================================================
-   SARKARI NEXUS PRO ULTIMATE — UNIVERSAL UI THEME LAYER
-   Applied to Sarkari-Jobs-Fast-v5.9-Pro (Zero Logic Change)
+   SARKARI JOBS FAST — CLEAN 2-ROW HEADER + 20-COLOR THEME
    ========================================================= */
 :root {
-  --nx-bg: #f1f5f9;
-  --nx-surface: rgba(255, 255, 255, 0.94);
-  --nx-surface-solid: #ffffff;
-  --nx-border: rgba(15, 23, 42, 0.09);
-  --nx-border-strong: rgba(2, 132, 199, 0.35);
+  --nx-bg: #f4f7fb;
+  --nx-surface: #ffffff;
+  --nx-border: rgba(15, 23, 42, 0.1);
   --nx-text: #0f172a;
   --nx-muted: #475569;
-  --nx-accent: #0284c7;
-  --nx-accent-2: #4f46e5;
-  --nx-grad: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
-  --nx-hero-bg: radial-gradient(circle at 12% 15%, rgba(6, 182, 212, 0.14), transparent 40%),
-                radial-gradient(circle at 88% 85%, rgba(99, 102, 241, 0.12), transparent 42%),
-                linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
-  --nx-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
-  --nx-shadow-hover: 0 14px 34px rgba(79, 70, 229, 0.14);
-  --nx-radius: 16px;
-}
-
-body.nexus-dark {
-  --nx-bg: #070b14;
-  --nx-surface: rgba(17, 25, 45, 0.86);
-  --nx-surface-solid: #11192d;
-  --nx-border: rgba(148, 163, 184, 0.15);
-  --nx-border-strong: rgba(56, 189, 248, 0.4);
-  --nx-text: #f1f5f9;
-  --nx-muted: #94a3b8;
-  --nx-accent: #06b6d4;
-  --nx-accent-2: #6366f1;
-  --nx-grad: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
-  --nx-hero-bg: radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.18), transparent 42%),
-                radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.18), transparent 45%),
-                #0b1120;
-  --nx-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --nx-shadow-hover: 0 16px 38px rgba(6, 182, 212, 0.22);
+  --nx-accent: #155eef;
 }
 
 body {
-  background-color: var(--nx-bg) !important;
-  background-image:
-    radial-gradient(circle at 10% 8%, rgba(6, 182, 212, 0.08), transparent 36%),
-    radial-gradient(circle at 90% 90%, rgba(99, 102, 241, 0.08), transparent 36%) !important;
+  background: var(--nx-bg) !important;
   color: var(--nx-text) !important;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Sticky Glass Topbar */
-.topbar, header.topbar {
+/* Clean 2-Row Top Header */
+header.topbar.nx-two-row-header {
+  height: auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  padding: 12px max(4vw, 16px) 10px !important;
+  gap: 10px !important;
   background: var(--nx-surface) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--nx-border) !important;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
 }
 
-.topbar nav a, .brand {
-  color: var(--nx-text) !important;
-}
-
-.topbar nav a:hover {
-  color: var(--nx-accent) !important;
-}
-
-/* Hero Banner */
-.hero, .hero-banner, .page-hero {
-  background: var(--nx-hero-bg) !important;
-  border-bottom: 1px solid var(--nx-border) !important;
-}
-
-/* Cards, Panels, Boxes */
-.card, .job-card, .box, .panel, .stat-card, .feature-card, .paper-card, .mock-card, .tool-card, .hub-card, .board-card {
-  background: var(--nx-surface-solid) !important;
-  border: 1px solid var(--nx-border) !important;
-  border-radius: var(--nx-radius) !important;
-  box-shadow: var(--nx-shadow) !important;
-  color: var(--nx-text) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
-}
-
-.card:hover, .job-card:hover, .paper-card:hover, .tool-card:hover, .feature-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--nx-border-strong) !important;
-  box-shadow: var(--nx-shadow-hover) !important;
-}
-
-/* Buttons */
-.btn-primary, .cta, .apply-btn, button[type="submit"], .primary-btn {
-  background: var(--nx-grad) !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 12px !important;
-  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25) !important;
-  font-weight: 600 !important;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease !important;
-}
-
-.btn-primary:hover, .cta:hover, .apply-btn:hover, button[type="submit"]:hover, .primary-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35) !important;
-  opacity: 0.96;
-}
-
-/* Inputs & Selects */
-input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="date"], select, textarea {
-  background: var(--nx-surface-solid) !important;
-  color: var(--nx-text) !important;
-  border: 1px solid var(--nx-border) !important;
-  border-radius: 12px !important;
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: none !important;
-  border-color: var(--nx-accent) !important;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
-}
-
-/* Dark mode text adjustments */
-body.nexus-dark h1, body.nexus-dark h2, body.nexus-dark h3, body.nexus-dark h4, body.nexus-dark strong {
-  color: #f8fafc !important;
-}
-body.nexus-dark p, body.nexus-dark li, body.nexus-dark span, body.nexus-dark small, body.nexus-dark td, body.nexus-dark th {
-  color: var(--nx-muted);
-}
-body.nexus-dark table, body.nexus-dark tr, body.nexus-dark td, body.nexus-dark th {
-  border-color: var(--nx-border) !important;
-}
-
-/* Floating Theme Toggle Button */
-#nexusThemeBtn {
-  position: fixed;
-  bottom: 20px;
-  right: 18px;
-  z-index: 99999;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--nx-border-strong);
-  background: var(--nx-grad);
-  color: #fff;
-  font-size: 20px;
+.nx-top-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-  transition: transform 0.2s ease;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-#nexusThemeBtn:hover {
-  transform: scale(1.08);
+
+.nx-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.nx-top-actions #languageSelect {
+  padding: 7px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.nx-top-actions .admin-link {
+  padding: 7px 13px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+
+.nx-nav-row {
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.nx-nav-row a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(21, 94, 239, 0.07);
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.nx-nav-row a:hover {
+  background: var(--nx-accent);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* 20-Color Global Site Theme Bar */
+#nxSiteColorBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px max(4vw, 14px);
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+#nxSiteColorBar .nx-cbar-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+#nxSiteColorBar .nx-swatch {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#nxSiteColorBar .nx-swatch:hover {
+  transform: scale(1.15);
+}
+
+#nxSiteColorBar .nx-swatch.active {
+  border-color: #155eef;
+  box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.28);
+  transform: scale(1.12);
+}
+
+/* Dark theme readability when dark swatch selected */
+body.nx-is-dark,
+body.nx-is-dark .topbar,
+body.nx-is-dark #nxSiteColorBar {
+  color: #f1f5f9 !important;
+}
+body.nx-is-dark .topbar,
+body.nx-is-dark #nxSiteColorBar {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+body.nx-is-dark .nx-cbar-title,
+body.nx-is-dark .brand,
+body.nx-is-dark .nx-nav-row a {
+  color: #f8fafc !important;
+}
+body.nx-is-dark .nx-nav-row a {
+  background: rgba(255, 255, 255, 0.1);
+}
+body.nx-is-dark .card,
+body.nx-is-dark .job-card,
+body.nx-is-dark .panel,
+body.nx-is-dark .box {
+  background: #111827 !important;
+  color: #f1f5f9 !important;
+  border-color: #1f2937 !important;
 }
