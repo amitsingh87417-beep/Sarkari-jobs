@@ -72,6 +72,7 @@ body{background:#f5f7fb}
   <link rel="manifest" href="/site.webmanifest">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sarkari Jobs Fast","alternateName":["SarkariJobsFast","Sarkari Jobs Fast India"],"url":"https://sarkari-jobs-fast.onrender.com/","potentialAction":{"@type":"SearchAction","target":"https://sarkari-jobs-fast.onrender.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sarkari Jobs Fast","url":"https://sarkari-jobs-fast.onrender.com/","logo":{"@type":"ImageObject","url":"https://sarkari-jobs-fast.onrender.com/favicon-512x512.png","width":512,"height":512}}</script>
+<link rel="stylesheet" href="/nexus-ui-theme.css">
 </head>
 <body>
 <header class="topbar">
@@ -326,5 +327,6 @@ document.getElementById('genDownloadBtn')?.addEventListener('click',e=>{e.preven
 document.getElementById('genPreviewBtn')?.addEventListener('click',e=>{e.preventDefault();const setNo=document.getElementById('genSetNo')?.value||1;openPreview(buildGenUrl(true),`100-Question Hard Exam PDF — Set #${setNo}`);});
 document.getElementById('genRandomBtn')?.addEventListener('click',e=>{e.preventDefault();const r=Math.floor(Math.random()*100)+1;if(document.getElementById('genSetNo'))document.getElementById('genSetNo').value=r;});
 </script>
+<script src="/nexus-ui-enhancer.js" defer></script>
 </body>
 </html>
