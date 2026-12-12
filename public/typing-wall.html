@@ -579,7 +579,167 @@ html.tw-run-page body:not(.tw-result-active) header.topbar nav a {
   <link rel="manifest" href="/site.webmanifest">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sarkari Jobs Fast","alternateName":["SarkariJobsFast","Sarkari Jobs Fast India"],"url":"https://sarkari-jobs-fast.onrender.com/","potentialAction":{"@type":"SearchAction","target":"https://sarkari-jobs-fast.onrender.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sarkari Jobs Fast","url":"https://sarkari-jobs-fast.onrender.com/","logo":{"@type":"ImageObject","url":"https://sarkari-jobs-fast.onrender.com/favicon-512x512.png","width":512,"height":512}}</script>
-<link rel="stylesheet" href="/nexus-ui-theme.css">
+<style>
+/* === STUDENT TYPING COLOR THEME BAR (DEFAULT: WHITE) === */
+.tw-color-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+.tw-color-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tw-color-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tw-cbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tw-cbtn:hover {
+  transform: translateY(-1px);
+  border-color: #155eef;
+}
+.tw-cbtn.active {
+  border-color: #155eef;
+  box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.18);
+  font-weight: 700;
+}
+.tw-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.18);
+  display: inline-block;
+}
+
+/* Theme: White (Default) - keeps original clean white look */
+body.tw-theme-white {
+  background: #ffffff;
+}
+
+/* Theme: Eye-Care Cream */
+body.tw-theme-cream {
+  background: #fdf6e3 !important;
+  color: #3b2f2f !important;
+}
+body.tw-theme-cream .tw-card,
+body.tw-theme-cream .tw-color-bar,
+body.tw-theme-cream .topbar {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+
+/* Theme: Sky Blue */
+body.tw-theme-blue {
+  background: #eff6ff !important;
+  color: #0f172a !important;
+}
+body.tw-theme-blue .tw-card,
+body.tw-theme-blue .tw-color-bar,
+body.tw-theme-blue .topbar {
+  background: #f8fbff !important;
+  border-color: #bfdbfe !important;
+}
+
+/* Theme: Mint Green */
+body.tw-theme-mint {
+  background: #ecfdf5 !important;
+  color: #064e3b !important;
+}
+body.tw-theme-mint .tw-card,
+body.tw-theme-mint .tw-color-bar,
+body.tw-theme-mint .topbar {
+  background: #f6fef9 !important;
+  border-color: #a7f3d0 !important;
+}
+
+/* Theme: Soft Lavender */
+body.tw-theme-lavender {
+  background: #f5f3ff !important;
+  color: #2e1065 !important;
+}
+body.tw-theme-lavender .tw-card,
+body.tw-theme-lavender .tw-color-bar,
+body.tw-theme-lavender .topbar {
+  background: #faf8ff !important;
+  border-color: #ddd6fe !important;
+}
+
+/* Theme: Dark Pro */
+body.tw-theme-dark {
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+body.tw-theme-dark .tw-card,
+body.tw-theme-dark .tw-color-bar,
+body.tw-theme-dark .topbar {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #f1f5f9 !important;
+}
+body.tw-theme-dark .tw-color-label,
+body.tw-theme-dark h1, body.tw-theme-dark h2, body.tw-theme-dark h3,
+body.tw-theme-dark .topbar nav a, body.tw-theme-dark .brand {
+  color: #f8fafc !important;
+}
+body.tw-theme-dark p, body.tw-theme-dark small, body.tw-theme-dark label {
+  color: #cbd5e1 !important;
+}
+body.tw-theme-dark textarea, body.tw-theme-dark input, body.tw-theme-dark select {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+/* Theme: Midnight Black */
+body.tw-theme-black {
+  background: #000000 !important;
+  color: #e2e8f0 !important;
+}
+body.tw-theme-black .tw-card,
+body.tw-theme-black .tw-color-bar,
+body.tw-theme-black .topbar {
+  background: #0a0a0a !important;
+  border-color: #262626 !important;
+  color: #f8fafc !important;
+}
+body.tw-theme-black .tw-color-label,
+body.tw-theme-black h1, body.tw-theme-black h2, body.tw-theme-black h3,
+body.tw-theme-black .topbar nav a, body.tw-theme-black .brand {
+  color: #ffffff !important;
+}
+body.tw-theme-black textarea, body.tw-theme-black input, body.tw-theme-black select {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -589,6 +749,20 @@ html.tw-run-page body:not(.tw-result-active) header.topbar nav a {
 </header>
 
 <main class="tw-wrap">
+  <!-- STUDENT COLOR THEME BAR (DEFAULT: WHITE) -->
+  <div class="tw-color-bar" id="twColorBar">
+    <div class="tw-color-label">🎨 Typing Theme Color:</div>
+    <div class="tw-color-btns">
+      <button type="button" class="tw-cbtn active" data-tw-theme="white"><span class="tw-dot" style="background:#ffffff"></span>White (Default)</button>
+      <button type="button" class="tw-cbtn" data-tw-theme="cream"><span class="tw-dot" style="background:#fde68a"></span>Eye-Care</button>
+      <button type="button" class="tw-cbtn" data-tw-theme="blue"><span class="tw-dot" style="background:#93c5fd"></span>Sky Blue</button>
+      <button type="button" class="tw-cbtn" data-tw-theme="mint"><span class="tw-dot" style="background:#6ee7b7"></span>Mint Green</button>
+      <button type="button" class="tw-cbtn" data-tw-theme="lavender"><span class="tw-dot" style="background:#c4b5fd"></span>Lavender</button>
+      <button type="button" class="tw-cbtn" data-tw-theme="dark"><span class="tw-dot" style="background:#1e293b"></span>Dark Pro</button>
+      <button type="button" class="tw-cbtn" data-tw-theme="black"><span class="tw-dot" style="background:#000000"></span>Black</button>
+    </div>
+  </div>
+
   <!-- AUTO-SAVE & RESUME BANNER (Power-Cut / Refresh Safe) -->
   <div class="tw-resume-banner" id="resumeBanner">
     <span id="resumeBannerText">⚡ Unfinished typing test found! Resume right where you left off.</span>
@@ -992,6 +1166,28 @@ html.tw-run-page body:not(.tw-result-active) header.topbar nav a {
 <script src="/typing-wall.js?v=4.5" defer></script>
 <script src="/typing-advance-bar.js?v=3.0" defer></script>
 <script src="/typing-500k-engine.js?v=3.0" defer></script>
-<script src="/nexus-ui-enhancer.js" defer></script>
+
+<script>
+(function() {
+  var themes = ['white', 'cream', 'blue', 'mint', 'lavender', 'dark', 'black'];
+  function applyTwTheme(t) {
+    themes.forEach(function(x) { document.body.classList.remove('tw-theme-' + x); });
+    document.body.classList.add('tw-theme-' + t);
+    var btns = document.querySelectorAll('.tw-cbtn');
+    btns.forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-tw-theme') === t);
+    });
+  }
+  // Always open in White by default
+  applyTwTheme('white');
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.tw-cbtn');
+    if (!btn) return;
+    var t = btn.getAttribute('data-tw-theme');
+    if (t) applyTwTheme(t);
+  });
+})();
+</script>
+
 </body>
 </html>
