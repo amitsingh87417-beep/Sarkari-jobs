@@ -1,8 +1,8 @@
 /* Sarkari Job Universe v3.5 Pro — PWA Service Worker (Fast Mobile & Installable App) */
-const CACHE_NAME = "sju-v35-static";
+const CACHE_NAME = "sju-v56-static";
 const CORE_ASSETS = [
   "/",
-  "/styles.css",
+  "/styles.css?v=5.6",
   "/favicon-192x192.png",
   "/favicon-512x512.png",
   "/site.webmanifest",

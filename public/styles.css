@@ -373,3 +373,106 @@ img, video, iframe, table, pre, code {
     min-width: 0;
   }
 }
+/* === v5.6 ALL-PAGES & ADMIN MOBILE/DESKTOP HEADER & BUTTON FIX === */
+@media (min-width: 769px) {
+  .topbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    min-height: 68px !important;
+    padding: 10px max(2.5vw, 14px) !important;
+    gap: 10px !important;
+  }
+  .topbar nav,
+  .topbar > div {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+  .topbar nav a {
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+  }
+  .topbar nav select#languageSelect {
+    height: 30px !important;
+    font-size: 11.5px !important;
+    padding: 0 6px !important;
+  }
+  .topbar .admin-link {
+    padding: 7px 11px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Sub-pages & Admin page on Mobile (<= 768px): clean stacked header, zero overlap, zero cut-off buttons */
+@media (max-width: 768px) {
+  .topbar:not(.has-mobile-menu):not(:has(.menu)) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 14px !important;
+    gap: 8px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+  }
+  .topbar:not(.has-mobile-menu):not(:has(.menu)) .brand {
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+  .topbar:not(.has-mobile-menu):not(:has(.menu)) nav,
+  .topbar:not(.has-mobile-menu):not(:has(.menu)) > div {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    padding: 8px 0 2px !important;
+    margin: 0 !important;
+    gap: 8px !important;
+    box-shadow: none !important;
+    border-top: 1px solid #edf0f6 !important;
+    background: transparent !important;
+  }
+  .topbar:not(.has-mobile-menu):not(:has(.menu)) nav a,
+  .topbar:not(.has-mobile-menu):not(:has(.menu)) > div a,
+  .topbar:not(.has-mobile-menu):not(:has(.menu)) .admin-link {
+    font-size: 12px !important;
+    padding: 7px 11px !important;
+    background: #f4f7fd !important;
+    border: 1px solid #dce6ff !important;
+    border-radius: 8px !important;
+    white-space: nowrap !important;
+    flex: 0 1 auto !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+  /* Admin page body & cards clean mobile fit */
+  .admin-wrap {
+    margin: 22px auto !important;
+    padding: 0 14px !important;
+    max-width: 100% !important;
+  }
+  .admin-wrap h1 {
+    font-size: 28px !important;
+    letter-spacing: -0.8px !important;
+  }
+  .admin-panel {
+    padding: 16px !important;
+  }
+  .admin-panel .btn,
+  .admin-panel button[type="submit"] {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
