@@ -156,3 +156,31 @@ body.nx-is-dark .box {
   color: #f1f5f9 !important;
   border-color: #1f2937 !important;
 }
+
+
+#nxSiteColorBar .nx-mode-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+#nxSiteColorBar .nx-mode-btn.active {
+  background: #155eef;
+  color: #ffffff;
+  border-color: #155eef;
+}
+body.nx-is-dark #nxSiteColorBar .nx-mode-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+body.nx-is-dark #nxSiteColorBar .nx-mode-btn.active {
+  background: #06b6d4;
+  color: #070b14;
+  border-color: #06b6d4;
+}
