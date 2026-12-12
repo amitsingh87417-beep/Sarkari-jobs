@@ -81,7 +81,7 @@
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <a href="/mock-test.html" style="background:#fff;color:#1e3a8a;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;">⚡ Real CBT Mock →</a>
-                  <a href="${whatsappUrl("⏳ Live Sarkari Exam Countdown & Daily Hard Quiz dekho Sarkari Job Universe par!")}" target="_blank" rel="noopener" style="background:#22c55e;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;">📲 WhatsApp Share</a>
+                  <a href="${whatsappUrl("⏳ Live Sarkari Exam Countdown & Daily Hard Quiz dekho Sarkari Jobs Fast par!")}" target="_blank" rel="noopener" style="background:#22c55e;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;">📲 WhatsApp Share</a>
                 </div>
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px), 1fr));gap:12px;">
@@ -140,7 +140,7 @@
                     <div style="font-size:13px;font-weight:800;color:#14532d;">🎉 Score: ${score} / ${questions.length}</div>
                     <div style="display:flex;gap:7px;flex-wrap:wrap;">
                       <button type="button" id="suiteNextHardSet" style="background:#155eef;color:#fff;border:0;padding:8px 13px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;">⚡ Next 5 Hard Questions →</button>
-                      <a href="${whatsappUrl(`🏆 Maine aaj ke Sarkari Job Universe Daily Hard Quiz (Set #${currentBatch + 1}) mein ${score}/${questions.length} score kiya!`)}" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;">📲 Share</a>
+                      <a href="${whatsappUrl(`🏆 Maine aaj ke Sarkari Jobs Fast Daily Hard Quiz (Set #${currentBatch + 1}) mein ${score}/${questions.length} score kiya!`)}" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;">📲 Share</a>
                     </div>
                   </div>
                 `}

@@ -257,7 +257,7 @@
       const tag = document.createElement("span");
       tag.id = "sjuV5Tag";
       tag.style.cssText = "font-size:11px;font-weight:800;color:#155eef;background:#edf4ff;padding:4px 10px;border-radius:999px;";
-      tag.textContent = "Sarkari Job Universe v1.0";
+      tag.textContent = "Sarkari Jobs Fast v1.0";
       footer.appendChild(tag);
     }
   }

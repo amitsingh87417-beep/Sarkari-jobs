@@ -1593,7 +1593,7 @@
   function getShareText() {
     const p = state.lastResultPayload || { name: "Candidate", exam: "Exam Typing", netWpm: 0, acc: 100, errPct: 0, passed: true };
     const status = p.passed ? "✅ PASS (Qualified)" : "⚡ Practising";
-    return `🏆 *Sarkari Job Universe — Typing Score*\n👤 Name: ${p.name}\n📝 Exam: ${p.exam}\n⚡ Net Speed: *${p.netWpm} WPM* | 🎯 Accuracy: *${p.acc}%*\n📊 SSC/Court Error: ${p.errPct}% | Result: ${status}\n👉 Free Typing Pro Test: https://sarkari-jobs-fast.onrender.com/typing-wall.html`;
+    return `🏆 *Sarkari Jobs Fast — Typing Score*\n👤 Name: ${p.name}\n📝 Exam: ${p.exam}\n⚡ Net Speed: *${p.netWpm} WPM* | 🎯 Accuracy: *${p.acc}%*\n📊 SSC/Court Error: ${p.errPct}% | Result: ${status}\n👉 Free Typing Pro Test: https://sarkari-jobs-fast.onrender.com/typing-wall.html`;
   }
   if ($("shareWaBtn")) {
     $("shareWaBtn").addEventListener("click", () => {

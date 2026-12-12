@@ -223,7 +223,7 @@ const ALL_STUDENT_KEYS = [
   "sju_typing_pro_history_v2", "sju_typing_academy_30day_v1", "sju_v10_learning_progress"
 ];
 $("#exportAllStudyBtn")?.addEventListener("click", () => {
-  const bundle = { app: "Sarkari Job Universe", exportedAt: new Date().toISOString(), data: {} };
+  const bundle = { app: "Sarkari Jobs Fast", exportedAt: new Date().toISOString(), data: {} };
   ALL_STUDENT_KEYS.forEach((k) => {
     const raw = localStorage.getItem(k);
     if (raw !== null) bundle.data[k] = raw;
@@ -232,7 +232,7 @@ $("#exportAllStudyBtn")?.addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "sarkari-job-universe-student-backup.json";
+  a.download = "sarkari-jobs-fast-student-backup.json";
   a.click();
   URL.revokeObjectURL(url);
   if ($("#studyBackupMsg")) $("#studyBackupMsg").textContent = "✅ Backup downloaded! Keep this JSON file safe to restore on any device.";

@@ -1,4 +1,4 @@
-/* Sarkari Job Universe v2.0 Pro — Advance Command, Progress & Fast-Jump Bar (12 Dec 2026) */
+/* Sarkari Jobs Fast v2.0 Pro — Advance Command, Progress & Fast-Jump Bar (12 Dec 2026) */
 (function () {
   if (window.__sjuV20BarLoaded) return;
   window.__sjuV20BarLoaded = true;
@@ -39,7 +39,7 @@
   const header = document.querySelector("header.topbar") || document.body.firstElementChild;
   const bar = document.createElement("section");
   bar.className = "sju-adv-bar";
-  bar.setAttribute("aria-label", "Sarkari Job Universe v2.0 Live Advance Bar");
+  bar.setAttribute("aria-label", "Sarkari Jobs Fast v2.0 Live Advance Bar");
   bar.innerHTML = `
     <div class="sju-adv-inner">
       <div class="sju-adv-left">

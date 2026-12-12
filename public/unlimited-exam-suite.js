@@ -70,7 +70,7 @@
     for (let i = 0; i < titleLines.length; i += linesPerPage) {
       pages.push(titleLines.slice(i, i + linesPerPage));
     }
-    if (!pages.length) pages.push(["Sarkari Job Universe Practice Set"]);
+    if (!pages.length) pages.push(["Sarkari Jobs Fast Practice Set"]);
 
     pushStr("%PDF-1.4\n");
     const catalogId = 1;
@@ -336,7 +336,7 @@
       }
 
       const lines = [
-        `SARKARI JOB UNIVERSE - CUSTOM PRACTICE PDF`,
+        `SARKARI JOBS FAST - CUSTOM PRACTICE PDF`,
         `Exam: ${prof.name} | Subject: ${subj} | Questions: ${list.length}`,
         `-------------------------------------------------------------------------`
       ];
@@ -359,7 +359,7 @@
       lastPdfUrl = URL.createObjectURL(blob);
       const dl = document.getElementById("uesPdfDownload");
       dl.href = lastPdfUrl;
-      dl.download = `sarkari-job-universe-${list.length}-mcqs.pdf`;
+      dl.download = `sarkari-jobs-fast-${list.length}-mcqs.pdf`;
       dl.style.display = "inline-block";
       document.getElementById("uesPdfStatus").innerHTML = `<b>Custom PDF ready!</b> (${list.length} questions + Answer Key • ${Math.max(1, Math.round(blob.size / 1024))} KB) — click <b>Download PDF</b>.`;
     });

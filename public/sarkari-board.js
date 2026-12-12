@@ -73,7 +73,7 @@
     let settings = {
       versionLabel: "v1.0",
       announcement: "Welcome to Sarkari Jobs Fast — Latest Govt Jobs, Real CBT Mock Tests, Unlimited Practice Questions & Smart Mock Tests & Typing Pro!",
-      whatsappUrl: "https://api.whatsapp.com/send?text=Check%20Sarkari%20Job%20Universe",
+      whatsappUrl: "https://api.whatsapp.com/send?text=Check%20Sarkari%20Jobs%20Fast",
       telegramUrl: "https://t.me/"
     };
 
@@ -207,7 +207,7 @@
         ${quickBar}
         <div class="sb-grid">${colsHtml}</div>
         <div class="sb-social-bar">
-          ${tgUrl !== "#" ? `<a class="sb-tg-link" href="${esc(tgUrl)}" target="_blank" rel="noopener">📢 Join Sarkari Job Universe on Telegram ↗</a>` : ""}
+          ${tgUrl !== "#" ? `<a class="sb-tg-link" href="${esc(tgUrl)}" target="_blank" rel="noopener">📢 Join Sarkari Jobs Fast on Telegram ↗</a>` : ""}
           ${waUrl !== "#" ? `<a class="sb-wa-link" href="${esc(waUrl)}" target="_blank" rel="noopener">💬 WhatsApp Job Alerts</a>` : ""}
         </div>
       `;

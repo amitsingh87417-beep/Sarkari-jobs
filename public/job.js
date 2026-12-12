@@ -16,7 +16,7 @@
         el.innerHTML = '<div class="j-body"><h1>Notice not found</h1><p>This listing may have expired or been removed.</p></div>';
         return;
       }
-      document.title = j.title + " | Sarkari Job Universe";
+      document.title = j.title + " | Sarkari Jobs Fast";
       const apply = link(j.applyUrl || j.officialUrl);
       const notice = link(j.notificationPdf || j.officialUrl);
       const waShare = "https://api.whatsapp.com/send?text=" + encodeURIComponent(`📢 ${j.title}\nOrganization: ${j.organization || ""}\nLast Date: ${j.lastDate || "Check Notice"}\nFull Details: ${location.href}`);
@@ -144,7 +144,7 @@
             </tbody>
           </table>
 
-          <p class="muted-note">Disclaimer: Sarkari Job Universe is an independent career information portal. Always verify dates, fees, vacancies, and eligibility directly from the linked official government notification before applying.</p>
+          <p class="muted-note">Disclaimer: Sarkari Jobs Fast is an independent career information portal. Always verify dates, fees, vacancies, and eligibility directly from the linked official government notification before applying.</p>
         </div>
       `;
     })

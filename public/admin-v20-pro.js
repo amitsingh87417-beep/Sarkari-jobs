@@ -174,7 +174,7 @@
             <label>Version Badge Label<input id="ssVer" maxlength="40" value="v1.0"></label>
             <label>Contact Email<input id="ssEmail" type="email" maxlength="120" value="sarkarjob5417@gmail.com"></label>
           </div>
-          <label>Top Announcement Banner Text<input id="ssAnn" maxlength="300" placeholder="Welcome to Sarkari Job Universe v1.0..."></label>
+          <label>Top Announcement Banner Text<input id="ssAnn" maxlength="300" placeholder="Welcome to Sarkari Jobs Fast v1.0..."></label>
           <div class="form-row">
             <label>WhatsApp Channel / Group URL<input id="ssWa" type="url" placeholder="https://whatsapp.com/channel/..."></label>
             <label>Telegram Channel URL<input id="ssTg" type="url" placeholder="https://t.me/yourchannel"></label>

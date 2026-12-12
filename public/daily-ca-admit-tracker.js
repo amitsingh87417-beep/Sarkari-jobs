@@ -30,7 +30,7 @@
     const perPage = 46;
     const pages = [];
     for (let i = 0; i < lines.length; i += perPage) pages.push(lines.slice(i, i + perPage));
-    if (!pages.length) pages.push(["Sarkari Job Universe Notes"]);
+    if (!pages.length) pages.push(["Sarkari Jobs Fast Notes"]);
 
     pushStr("%PDF-1.4\n");
     let nextId = 4;
@@ -306,7 +306,7 @@ ${xrefPos}
 
       document.getElementById("dczPdfBtn").addEventListener("click", () => {
         const lines = [
-          "SARKARI JOB UNIVERSE - DAILY CURRENT AFFAIRS & QUIZ REVISION",
+          "SARKARI JOBS FAST - DAILY CURRENT AFFAIRS & QUIZ REVISION",
           `Category: ${selectedCat} | Date: ${new Date().toISOString().slice(0, 10)}`,
           "--------------------------------------------------------------------"
         ];
