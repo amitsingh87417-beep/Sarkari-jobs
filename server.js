@@ -207,7 +207,7 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-app.get("/api/health", (req, res) => res.json({ ok: true, service: "Sarkari Job Universe" }));
+app.get("/api/health", (req, res) => res.json({ ok: true, service: "Sarkari Jobs Fast" }));
 
 app.get("/robots.txt", (req, res) => {
   res.type("text/plain").send(
@@ -460,7 +460,7 @@ async function checkOfficialFeeds() {
     try {
       const u = new URL(feedUrl);
       if (!["https:", "http:"].includes(u.protocol)) continue;
-      const response = await fetch(u, { headers: { "User-Agent": "SarkariJobUniverseBot/1.0 (official notice monitor)" }, signal: AbortSignal.timeout(12000) });
+      const response = await fetch(u, { headers: { "User-Agent": "SarkariJobsFastBot/1.0 (official notice monitor)" }, signal: AbortSignal.timeout(12000) });
       if (!response.ok) continue;
       const xml = await response.text();
       checked++;
@@ -780,7 +780,7 @@ function readSiteSettings() {
   return readJson(SITE_SETTINGS_FILE, {
     versionLabel: "v1.0",
     announcement: "Welcome to Sarkari Jobs Fast — Live Govt Jobs, Real CBT Mock Tests, Unlimited Practice Questions, Smart Mock Tests & 100-Q Hard PDFs & Typing Pro!",
-    whatsappUrl: "https://api.whatsapp.com/send?text=Check%20Sarkari%20Job%20Universe%20for%20Latest%20Govt%20Jobs%2C%20Admit%20Cards%20%26%20Free%20Mock%20Tests",
+    whatsappUrl: "https://api.whatsapp.com/send?text=Check%20Sarkari%20Jobs%20Fast%20for%20Latest%20Govt%20Jobs%2C%20Admit%20Cards%20%26%20Free%20Mock%20Tests",
     telegramUrl: "https://t.me/",
     contactEmail: "sarkarjob5417@gmail.com"
   });
@@ -905,7 +905,7 @@ app.post("/api/admin/resources/:id/replace", requireAdmin, upload.single("file")
 
 app.get("/api/admin/backup", requireAdmin, (req, res) => {
   const snapshot = { createdAt: new Date().toISOString(), jobs: readJobs(), resources: readArray(RESOURCES_FILE), tests: readArray(TESTS_FILE), trash: readArray(TRASH_FILE), reviewQueue: readJson(QUEUE_FILE, []) };
-  res.setHeader("Content-Disposition", 'attachment; filename="sarkari-job-universe-backup.json"');
+  res.setHeader("Content-Disposition", 'attachment; filename="sarkari-jobs-fast-backup.json"');
   res.type("application/json").send(JSON.stringify(snapshot, null, 2));
 });
 
@@ -1318,7 +1318,7 @@ async function syncAutoCurrentAffairs() {
       const u = new URL(feedUrl);
       if (!["https:", "http:"].includes(u.protocol)) continue;
       const resp = await fetch(u, {
-        headers: { "User-Agent": "SarkariJobUniverse-CA-Bot/1.0" },
+        headers: { "User-Agent": "SarkariJobsFast-CA-Bot/1.0" },
         signal: AbortSignal.timeout(10000)
       });
       if (!resp.ok) continue;
@@ -1578,7 +1578,7 @@ function buildServerPdfBuffer(lines) {
   const perPage = 48;
   const pages = [];
   for (let i = 0; i < lines.length; i += perPage) pages.push(lines.slice(i, i + perPage));
-  if (!pages.length) pages.push(["Sarkari Job Universe v1.0 Practice Paper"]);
+  if (!pages.length) pages.push(["Sarkari Jobs Fast v1.0 Practice Paper"]);
 
   pushStr("%PDF-1.4\n");
   let nextId = 4;
@@ -1763,7 +1763,7 @@ app.get("/api/pdf-sets/generate", (req, res) => {
   });
 
   const lines = [
-    `SARKARI JOB UNIVERSE v1.0 - 100 HARD QUESTIONS EXAM PAPER (SET #${setNo} / 1,00,000)`,
+    `SARKARI JOBS FAST v1.0 - 100 HARD QUESTIONS EXAM PAPER (SET #${setNo} / 1,00,000)`,
     `Exam: ${exam} | Difficulty: ${difficulty} | Questions: 100 | Negative Marking: -0.25`,
     "==============================================================================================",
     ""
@@ -1895,7 +1895,7 @@ function renderSsrShell({ title, desc, canonicalPath, h1, subtitle, bodyHtml, ex
   <header class="topbar">
     <a class="brand" href="/">
       <span class="brandmark"><img src="/favicon-192x192.png" alt="Sarkari Jobs Fast" width="40" height="40"></span>
-      <span>Sarkari Jobs <b>Fast</b><small>SARKARI JOB UNIVERSE • v4.0</small></span>
+      <span>Sarkari Jobs <b>Fast</b><small>SARKARI JOBS FAST • v4.0</small></span>
     </a>
     <nav aria-label="Main navigation">
       <a href="/">Home</a>
@@ -2274,4 +2274,4 @@ if (FEEDS.length) {
 setTimeout(() => { try { autoRemoveExpiredJobs(); } catch (e) { console.warn("Auto-expiry check:", e.message); } }, 5000);
 setInterval(() => { try { autoRemoveExpiredJobs(); } catch {} }, 6 * 60 * 60 * 1000);
 
-app.listen(PORT, () => console.log(`Sarkari Job Universe running on ${PORT}`));
+app.listen(PORT, () => console.log(`Sarkari Jobs Fast running on ${PORT}`));
