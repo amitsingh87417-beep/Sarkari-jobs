@@ -1,0 +1,10 @@
+Sarkari Jobs Fast v5.9 — Patch (13 Dec 2026)
+=============================================
+Sirf ye 4 files apne GitHub repo / project folder me replace/add kar do:
+
+1. public/auto-date-sync.js       (NEW file — date auto-update ke liye)
+2. public/index.html              (REPLACE — isme auto-date-sync.js link kar diya hai)
+3. data/current-affairs.json      (REPLACE — 13 Dec 2026 ke 5 naye current affairs add kiye hain, purane 53 safe hain)
+4. scripts/clean-expired-jobs.js  (REPLACE — auto expired jobs cleaner)
+
+Note: data/jobs.json check kar liya hai — usme total 217 active jobs hain aur 0 expired jobs mile (sab 13 Dec 2026 ya uske baad ke hain).
