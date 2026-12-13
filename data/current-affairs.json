@@ -1,5 +1,65 @@
 [
   {
+    "id": "ca-2026-dec13-india-canada-cepa",
+    "title": "India & Canada Conclude CEPA Trade Pact Negotiations",
+    "summary": "India and Canada concluded CEPA trade negotiations in Ottawa on 12 Dec 2026, aiming to cut tariffs on over 95% of traded goods.",
+    "category": "International",
+    "date": "2026-12-13",
+    "source": "PIB / MEA",
+    "sourceUrl": "https://pib.gov.in/",
+    "isImportant": true,
+    "addedBy": "Admin",
+    "createdAt": "2026-12-13T07:00:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec13-ak203-sher-rifle",
+    "title": "First Fully Indigenous AK-203 Rifle 'SHER' Handed Over",
+    "summary": "Built by IRRPL at Korwa (Amethi), the first fully indigenous AK-203 assault rifle named SHER was handed over to Defence Minister Rajnath Singh.",
+    "category": "Defence",
+    "date": "2026-12-13",
+    "source": "Ministry of Defence",
+    "sourceUrl": "https://mod.gov.in/",
+    "isImportant": true,
+    "addedBy": "Admin",
+    "createdAt": "2026-12-13T06:45:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec13-kashi-tamil-sangamam-5",
+    "title": "Kashi Tamil Sangamam 5.0 Concludes in Varanasi",
+    "summary": "The 5th edition of Kashi Tamil Sangamam concluded in Varanasi under Ek Bharat Shreshtha Bharat with the theme 'Thirukkural Payilvom'.",
+    "category": "National",
+    "date": "2026-12-13",
+    "source": "PIB",
+    "sourceUrl": "https://pib.gov.in/",
+    "isImportant": true,
+    "addedBy": "Admin",
+    "createdAt": "2026-12-13T06:30:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec13-world-chess-sindarov",
+    "title": "Javokhir Sindarov Wins 2026 World Chess Championship",
+    "summary": "Uzbekistan's Javokhir Sindarov defeated India's D. Gukesh (7.5-5.5) in Geneva to become the 19th undisputed World Chess Champion.",
+    "category": "Sports",
+    "date": "2026-12-13",
+    "source": "FIDE",
+    "sourceUrl": "https://www.fide.com/",
+    "isImportant": true,
+    "addedBy": "Admin",
+    "createdAt": "2026-12-13T06:15:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec13-ganga-water-treaty",
+    "title": "1996 India-Bangladesh Ganga Water Treaty Lapses",
+    "summary": "The 30-year Ganga Water Treaty (1996) governing Farakka Barrage water sharing between India and Bangladesh lapsed on 12 Dec 2026.",
+    "category": "International",
+    "date": "2026-12-13",
+    "source": "MEA",
+    "sourceUrl": "https://www.mea.gov.in/",
+    "isImportant": true,
+    "addedBy": "Admin",
+    "createdAt": "2026-12-13T06:00:00.000Z"
+  },
+  {
     "id": "ca-2026-dec13-drdo-skill-internship",
     "title": "DRDO Expands Paid Internships & NATS Apprenticeships for Engineering, Diploma & ITI Students",
     "summary": "Defence Research and Development Organisation (DRDO) laboratories including SAG Delhi and ARDE Pune opened 144 internship and apprenticeship seats for January 2027 cohorts to boost hands-on defence R&D and technical skilling.",
