@@ -11,6 +11,18 @@
     crpf: { name: "CRPF / BSF / CISF HCM", targetWpm: 35, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "defence" },
     court: { name: "High Court / Supreme Court (JCA)", targetWpm: 40, maxErrPct: 4, defaultSec: 600, lockBs: false, pool: "legal" },
     jkssb: { name: "JKSSB / UPSSSC / CPCT", targetWpm: 35, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "govt" },
+    ssc_cgl: { name: "SSC CGL DEST (27 WPM)", targetWpm: 27, maxErrPct: 5, defaultSec: 900, lockBs: false, pool: "govt" },
+    delhi_police: { name: "Delhi Police HCM Typing", targetWpm: 30, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "defence" },
+    dsssb: { name: "DSSSB LDC / JJA / PA", targetWpm: 35, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "govt" },
+    allahabad_hc: { name: "Allahabad HC RO / ARO / CA", targetWpm: 40, maxErrPct: 3, defaultSec: 1200, lockBs: false, pool: "legal" },
+    army_clerk: { name: "Army Agniveer Clerk / SKT", targetWpm: 30, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "defence" },
+    bihar_beltron: { name: "Bihar Beltron DEO / BSSC", targetWpm: 30, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "govt" },
+    rssb_ldc: { name: "Rajasthan RSSB / RPSC LDC", targetWpm: 30, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "govt" },
+    psssb_hssc: { name: "Punjab PSSSB / HSSC CET Clerk", targetWpm: 30, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "govt" },
+    ibps_sbi: { name: "EPFO SSA / Banking / LIC", targetWpm: 35, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "banking" },
+    ssc_steno: { name: "SSC Steno / Court Transcription", targetWpm: 40, maxErrPct: 4, defaultSec: 600, lockBs: false, pool: "legal" },
+    uppsc_ro: { name: "UPSSSC Junior Assistant / RO", targetWpm: 30, maxErrPct: 5, defaultSec: 600, lockBs: false, pool: "govt" },
+    mp_cpct: { name: "MP CPCT / Patwari / Vyapam", targetWpm: 30, maxErrPct: 5, defaultSec: 900, lockBs: false, pool: "govt" },
     general: { name: "General Speed Pro (80+ WPM)", targetWpm: 45, maxErrPct: 8, defaultSec: 300, lockBs: false, pool: "general" },
     kb_home: { name: "Keyboard Practice: Home Row (ASDF JKL;)", targetWpm: 25, maxErrPct: 5, defaultSec: 180, lockBs: false, pool: "kb_home" },
     kb_top: { name: "Keyboard Practice: Top Row (QWERTYUIOP)", targetWpm: 25, maxErrPct: 5, defaultSec: 180, lockBs: false, pool: "kb_top" },
@@ -22,7 +34,26 @@
   };
 
   const PASSAGES = {
+    banking: [
+      "Public sector banks and financial institutions form the lifeline of the Indian economy by mobilizing household savings and extending credit to agriculture, small businesses, and infrastructure projects. Accurate transaction processing builds lasting customer trust.",
+      "Unified Payments Interface and digital banking channels have brought instant, low-cost financial transactions to millions of small merchants and rural households. Back-office clerical teams verify KYC records, reconcile settlements, and resolve customer queries promptly.",
+      "The Reserve Bank of India regulates monetary policy, supervises commercial banks, and safeguards payment systems to maintain price stability and financial resilience. Clear regulatory reporting requires spotless numerical accuracy.",
+      "Employees Provident Fund Organisation and insurance corporations manage long-term social security and pension accounts for crores of workers. Social Security Assistants handle claim settlements, member profiles, and employer compliance records daily.",
+      "Financial inclusion schemes have enabled direct benefit transfers into bank accounts without intermediaries, minimizing leakages and empowering women entrepreneurs across villages and towns.",
+      "Audit compliance, loan documentation, and treasury reconciliation demand sharp focus on figures, account codes, and statutory deadlines. Regular typing practice with mixed text and numbers prepares candidates for clerical skill tests."
+    ],
     govt: [
+      "Good governance relies on timely file disposal, transparent procurement, and responsive citizen charters across every tehsil and district headquarters. When clerical staff maintain error-free ledgers and digital registers, public welfare schemes reach deserving families without unnecessary delay.",
+      "The Digital India programme has connected gram panchayats through high-speed optical fibre networks, enabling online land records, pension verification, and scholarship transfers. Every junior assistant must develop accurate keyboard control to handle official portals efficiently.",
+      "Public sector recruitment boards conduct skill tests to evaluate whether candidates can type official circulars, budget summaries, and minutes of meetings under time pressure. Consistent daily practice with proper finger placement builds both speed and confidence.",
+      "District revenue offices process thousands of domicile, income, and category certificates every month through single-window citizen portals. Accurate data entry ensures that spelling mistakes or wrong dates never hold up a student's admission or job application.",
+      "The Right to Information Act empowers citizens to seek clear and timely records from public authorities. Maintaining well-indexed digital archives allows administrative departments to furnish verified replies within the statutory thirty-day period.",
+      "National infrastructure corridors, expressways, and rural road networks have improved market access for farmers and small entrepreneurs. Coordinated planning between central ministries and state secretariats ensures that sanctioned funds are utilized responsibly.",
+      "E-office workflows have replaced bulky physical files with secure digital noting, electronic signatures, and automated movement tracking. Officers and ministerial staff can now review pending proposals from anywhere while maintaining a permanent audit trail.",
+      "Skill development missions across India focus on equipping youth with practical computer literacy, accounting software, and office automation tools. Candidates who combine subject knowledge with fast typing enjoy a decisive advantage in competitive selections.",
+      "Environmental conservation and watershed management require active participation from local bodies, forest departments, and community volunteers. Accurate field reporting and GIS mapping help planners monitor afforestation targets every season.",
+      "Primary healthcare centres and district hospitals now maintain digital patient registries, vaccination logs, and medicine inventory dashboards. Reliable clerical support keeps supply chains running smoothly during peak seasonal demand.",
+
       "Digital public infrastructure has transformed banking, education, healthcare and citizen services across rural and urban India. Instant digital payments, online certificate portals and transparent recruitment systems have reduced delays while making essential government services accessible to every student.",
       "Public administration depends on accurate record keeping, clear official correspondence and timely verification of documents. Clerical officers and data entry operators play a vital role in drafting notices, maintaining registers, updating spreadsheets and assisting citizens politely.",
       "The Constitution of India establishes a sovereign, socialist, secular and democratic republic ensuring justice, liberty, equality and fraternity for all citizens. Fundamental rights protect individual freedom while directive principles guide the state toward inclusive welfare and balanced development.",
@@ -62,6 +93,13 @@
       "Clerical proficiency tests evaluate not only raw typing speed in words per minute but also sustained accuracy, punctuation discipline, and composure under strict ten-minute examination timers."
     ],
     railway: [
+      "Indian Railways operates one of the largest electrified rail networks in the world, transporting millions of passengers and essential freight commodities every single day. Modern signalling systems and automated ticket booking platforms demand accurate data management at every divisional office.",
+      "Station masters, commercial clerks, and junior accounts assistants coordinate closely to keep passenger trains punctual and freight corridors congestion-free. Precise entry of wagon numbers, parcel receipts, and crew rosters prevents operational bottlenecks.",
+      "Dedicated Freight Corridors have significantly reduced transit time for coal, food grains, steel, and container cargo across northern and western India. Digital control rooms track locomotive health and track maintenance schedules in real time.",
+      "Vande Bharat semi-high-speed trains and modernized railway stations reflect the ongoing transformation of passenger amenities across the country. Online grievance portals and real-time train running status apps rely on clean, verified updates from control desks.",
+      "Railway Recruitment Boards test typing proficiency without backspace in several clerical cadres to ensure candidates maintain steady rhythm and sharp concentration. Focusing on accuracy before chasing raw speed is the surest way to qualify comfortably.",
+      "Safety inspections along bridges, level crossings, and overhead traction lines are logged daily into centralized engineering databases. Timely clerical documentation helps divisional engineers schedule preventive repairs before monsoon disruptions occur.",
+
       "Indian Railways connects thousands of towns, industrial corridors and remote regions through one of the largest passenger and freight networks in the world. Modern signalling, electrified routes and high speed train corridors have significantly improved travel safety and punctuality.",
       "Railway station operations depend on coordinated scheduling, accurate ticketing records and real time freight tracking across regional zones. Dedicated ministerial and clerical staff ensure smooth passenger services, timely roster management and strict compliance with safety manuals.",
       "Dedicated freight corridors allow heavy cargo trains to move agricultural produce, coal, cement and manufactured goods faster between major ports and inland logistics hubs, reducing transport costs and supporting national economic growth.",
@@ -94,6 +132,13 @@
       "Signalling and telecommunication technicians maintain electronic interlocking panels, axle counters, and optical fibre communication links that keep thousands of trains running safely on schedule."
     ],
     defence: [
+      "Head Constable Ministerial personnel in central armed police forces manage unit correspondence, service books, pay bills, and movement orders with strict discipline. Clean formatting and zero-error typing are essential for every official signal and office order.",
+      "Border guarding forces operate in challenging mountain, desert, and riverine terrains where logistical coordination depends on accurate store ledgers and ration indents. Ministerial clerks form the administrative backbone of every battalion headquarters.",
+      "Army clerks and store keeper technical personnel maintain confidential personnel dossiers, equipment inventories, and training schedules. Precision in numbers, ranks, and unit codes ensures seamless readiness during field deployments.",
+      "Disaster response teams from paramilitary and state police units coordinate rescue operations, relief distribution, and communication relays during floods and landslides. Clear situation reports typed under pressure help command centres allocate resources quickly.",
+      "Discipline, punctuality, and attention to detail define both field soldiers and office staff in uniformed services. Regular timed typing drills build the mental stamina required to stay calm during strict ten-minute skill examinations.",
+      "Modern police control rooms integrate emergency helpline calls, patrol dispatch logs, and digital general diaries into unified command systems. Fast and accurate keyboard entry directly reduces response times for citizens in distress.",
+
       "Central armed police forces and defence personnel guard national borders, protect critical infrastructure and assist civil authorities during natural disasters. Discipline, physical fitness and accurate administrative reporting form the backbone of every battalion headquarters.",
       "Head constable ministerial personnel manage personnel records, pay bills, service books, leave rosters and confidential official correspondence with speed and precision. Regular typing practice builds the calm accuracy required during timed skill examinations.",
       "Modern border management combines brave human vigilance with satellite monitoring, thermal sensors and rapid communication networks across mountain passes, deserts and coastal frontiers.",
@@ -126,6 +171,13 @@
       "Discipline, physical fitness, mental alertness, and selfless teamwork remain the core pillars that prepare every soldier and officer to serve the nation with honour in peace and adversity."
     ],
     legal: [
+      "The Registry of a High Court scrutinizes every writ petition, affidavit, and annexure for proper pagination, court fee stamps, and statutory compliance before listing matters before the Hon'ble Bench. Judicial assistants must type orders with exact punctuation and capitalization.",
+      "Principles of natural justice require that every party be granted a fair opportunity of hearing before any adverse administrative or judicial order is passed. Accurate transcription of witness depositions preserves the integrity of the trial record.",
+      "Constitutional courts uphold the rule of law by reviewing executive actions against fundamental rights and statutory mandates. Cause lists, daily orders, and certified copies are prepared on strict timelines by skilled court typists.",
+      "Alternative dispute resolution mechanisms such as Lok Adalats and mediation centres help settle civil, motor accident, and compoundable disputes amicably. Prompt documentation of settlement awards reduces pendency across district courts.",
+      "E-Courts mission mode projects have enabled lawyers and litigants to check case status, download judgments, and file pleadings electronically. High accuracy in party names, section numbers, and dates is mandatory in all legal correspondence.",
+      "Whereas the petitioner has filed the present application seeking interim relief pending final disposal of the appeal, the respondent department is directed to file its counter affidavit within four weeks from the date of this order.",
+
       "The judiciary upholds the rule of law by interpreting statutes, protecting constitutional remedies and delivering reasoned judgments without fear or favour. Court clerks and judicial assistants prepare cause lists, verify affidavits and transcribe formal proceedings with zero factual error.",
       "Every petition filed before a High Court undergoes careful scrutiny regarding jurisdiction, limitation period, annexures and sworn verification. Accurate typing of legal terminology, citations and dates ensures that judicial records remain clear and reliable for future reference.",
       "Alternative dispute resolution mechanisms such as Lok Adalats and mediation centres help citizens settle civil and family matters amicably while reducing the burden on regular trial courts.",
@@ -158,6 +210,13 @@
       "An impartial judiciary, fair trial procedures, and transparent court administration together sustain public faith in the rule of law across the entire Republic of India."
     ],
     general: [
+      "Consistent daily practice of twenty minutes is far more effective than irregular marathon sessions once a week. Keep your wrists relaxed, eyes fixed on the screen, and let each finger return naturally to the home row keys.",
+      "True typing speed comes from smooth rhythm and minimal errors rather than frantic keystrokes. When you reduce backspaces and typos, your net words per minute rises effortlessly within a few weeks.",
+      "Reading two or three words ahead while your fingers type the current word trains your brain to process text in fluid chunks. This simple habit eliminates hesitation at punctuation marks and capital letters.",
+      "Clear communication, structured thinking, and reliable digital skills open doors across both government offices and modern private enterprises. Mastering touch typing saves hundreds of hours over a career.",
+      "Small daily improvements compound into remarkable results over time. Track your weekly accuracy, review your slowest keys, and challenge yourself with fresh exam passages every morning.",
+      "Healthy posture during computer practice protects your neck, shoulders, and wrists from fatigue. Sit upright with feet flat on the floor, keep the monitor at eye level, and take brief eye breaks every twenty minutes.",
+
       "Consistent daily practice is the fastest method to reach eighty words per minute with ninety eight percent accuracy. Keep your fingers anchored on the home row keys, maintain steady rhythm and look at the highlighted word ahead rather than looking down at the keyboard.",
       "Renewable energy projects including solar parks, wind farms and Himalayan hydroelectric stations are expanding clean power capacity across India every year. Sustainable development requires balancing rapid industrial growth with forest conservation and clean water management.",
       "Students preparing for competitive examinations succeed through structured revision, timed mock tests and careful analysis of every mistake. Small improvements in speed and accuracy every single day compound into outstanding exam performance.",

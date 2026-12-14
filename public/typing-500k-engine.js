@@ -22,6 +22,12 @@
     crpf_hcm: { name: "CRPF / BSF / CISF / SSB HCM Typing", wpm: 35, maxErr: 5, mins: 10, kdph: 10500, lang: "en", note: "35 WPM English • Every mistake beyond 5% deducts 10 words." },
     jkssb_ja: { name: "JKSSB Junior Assistant / Typist", wpm: 35, maxErr: 10, mins: 10, kdph: 10500, lang: "en", note: "Minimum 35 WPM with 90%+ accuracy for J&K UT & District Cadres." },
     highcourt:{ name: "High Court / Supreme Court JCA Legal", wpm: 40, maxErr: 3, mins: 10, kdph: 12000, lang: "en", note: "40–45 WPM with strict legal punctuation & capitalization." },
+    delhi_pol:{ name: "Delhi Police HCM English Typing", wpm: 30, maxErr: 5, mins: 10, kdph: 9000, lang: "en", note: "30 WPM English / 25 WPM Hindi • Strict accuracy scoring." },
+    dsssb_ldc:{ name: "DSSSB LDC / JJA / PA Skill Test", wpm: 35, maxErr: 5, mins: 10, kdph: 10500, lang: "en", note: "35 WPM English • Official Delhi Subordinate Services standard." },
+    allahabad:{ name: "Allahabad High Court RO / ARO / CA", wpm: 40, maxErr: 3, mins: 20, kdph: 12000, lang: "en", note: "500 words in 20 mins • High accuracy legal & administrative text." },
+    army_clk: { name: "Army Agniveer Clerk / SKT Typing", wpm: 30, maxErr: 5, mins: 10, kdph: 9000, lang: "en", note: "30 WPM English • Defence administrative & clerical passages." },
+    epfo_ssa: { name: "EPFO SSA / Banking / LIC Clerical", wpm: 35, maxErr: 5, mins: 10, kdph: 10500, lang: "en", note: "35 WPM (10,500 KDPH) • Finance & social security passages." },
+    psssb_clk:{ name: "Punjab PSSSB / HSSC CET Clerk", wpm: 30, maxErr: 5, mins: 10, kdph: 9000, lang: "en", note: "30 WPM English • State clerical recruitment standard." },
     state_ldc:{ name: "UPSSSC / RSSB LDC / Bihar Beltron / CPCT", wpm: 30, maxErr: 5, mins: 10, kdph: 9000, lang: "en", note: "All-State Subordinate Selection Board English Clerical Standard." },
     hindi_30: { name: "Hindi Typing (SSC / UPSSSC / RSSB / Court)", wpm: 30, maxErr: 5, mins: 10, kdph: 9000, lang: "hi", note: "30 WPM Hindi Mangal Inscript / Remington Gail standard passage." }
   };
