@@ -1,4 +1,4 @@
-/* Clean Top Breadcrumb & Back Bar — Sarkari Jobs Fast v6.1 Pro */
+/* Smart Contextual Back & Breadcrumb Bar — Sarkari Jobs Fast v6.2 Pro */
 (function () {
   if (window.__sjfSmartBackLoaded) return;
   window.__sjfSmartBackLoaded = true;
@@ -8,31 +8,88 @@
     return path === '/' || path === '/index.html' || path.endsWith('/index.html');
   }
 
-  function getFriendlyPageName() {
+  function getRouteInfo() {
     var path = (window.location.pathname || '').toLowerCase();
-    if (path.indexOf('typing-wall') !== -1) return 'Typing Pro Ultimate';
-    if (path.indexOf('typing-test-guide') !== -1) return 'Typing Test Guide';
-    if (path.indexOf('mock-test') !== -1) return 'AI Mock Tests';
-    if (path.indexOf('ssc-railway') !== -1) return 'SSC & Railway Mock Tests';
-    if (path.indexOf('student-hub') !== -1) return 'Student Hub';
-    if (path.indexOf('papers') !== -1) return 'Exam PDF Papers';
-    if (path.indexOf('all-india-jobs') !== -1) return 'All India Jobs';
-    if (path.indexOf('jk-jobs') !== -1) return 'J&K Govt Jobs';
-    if (path.indexOf('admit-cards-results') !== -1) return 'Admit Cards & Results';
-    if (path.indexOf('job.html') !== -1) return 'Job Details';
-    if (path.indexOf('about') !== -1) return 'About Us';
-    if (path.indexOf('contact') !== -1) return 'Contact Us';
-    if (path.indexOf('privacy-policy') !== -1) return 'Privacy Policy';
-    if (path.indexOf('terms') !== -1) return 'Terms & Disclaimer';
-    if (path.indexOf('admin') !== -1) return 'Admin Panel';
+    var search = window.location.search || '';
+    var params = new URLSearchParams(search);
+
+    // 1. Typing Pro Live Test (?run=1) -> Back must go to /typing-wall.html
+    if (path.indexOf('typing-wall') !== -1 && (params.get('run') === '1' || search.length > 1)) {
+      return {
+        label: 'Live Typing Test',
+        parentLabel: 'Typing Pro Ultimate',
+        parentUrl: '/typing-wall.html',
+        forceParent: true
+      };
+    }
+    if (path.indexOf('typing-wall') !== -1) {
+      return { label: 'Typing Pro Ultimate', parentUrl: '/' };
+    }
+    if (path.indexOf('typing-test-guide') !== -1) {
+      return { label: 'Typing Test Guide', parentUrl: '/typing-wall.html' };
+    }
+
+    // 2. Mock Test with query params -> Back to /mock-test.html
+    if (path.indexOf('mock-test') !== -1 && search.length > 1) {
+      return {
+        label: 'Live Mock Test',
+        parentLabel: 'AI Mock Tests',
+        parentUrl: '/mock-test.html',
+        forceParent: false
+      };
+    }
+    if (path.indexOf('mock-test') !== -1) {
+      return { label: 'AI Mock Tests', parentUrl: '/' };
+    }
+    if (path.indexOf('ssc-railway') !== -1) {
+      return { label: 'SSC & Railway Mock Tests', parentUrl: '/mock-test.html' };
+    }
+    if (path.indexOf('student-hub') !== -1) {
+      return { label: 'Student Hub', parentUrl: '/' };
+    }
+    if (path.indexOf('papers') !== -1) {
+      return { label: 'Exam PDF Papers', parentUrl: '/' };
+    }
+    if (path.indexOf('all-india-jobs') !== -1) {
+      return { label: 'All India Jobs', parentUrl: '/' };
+    }
+    if (path.indexOf('jk-jobs') !== -1) {
+      return { label: 'J&K Govt Jobs', parentUrl: '/' };
+    }
+    if (path.indexOf('admit-cards-results') !== -1) {
+      return { label: 'Admit Cards & Results', parentUrl: '/' };
+    }
+    if (path.indexOf('job.html') !== -1) {
+      return { label: 'Job Details', parentUrl: '/' };
+    }
+    if (path.indexOf('about') !== -1) {
+      return { label: 'About Us', parentUrl: '/' };
+    }
+    if (path.indexOf('contact') !== -1) {
+      return { label: 'Contact Us', parentUrl: '/' };
+    }
+    if (path.indexOf('privacy-policy') !== -1) {
+      return { label: 'Privacy Policy', parentUrl: '/' };
+    }
+    if (path.indexOf('terms') !== -1) {
+      return { label: 'Terms & Disclaimer', parentUrl: '/' };
+    }
+    if (path.indexOf('admin') !== -1) {
+      return { label: 'Admin Panel', parentUrl: '/' };
+    }
+
     var t = (document.title || '').split('|')[0].split('—')[0].trim();
-    return t.length > 36 ? t.slice(0, 36) + '...' : (t || 'Current Page');
+    return {
+      label: t.length > 36 ? t.slice(0, 36) + '...' : (t || 'Current Page'),
+      parentUrl: '/'
+    };
   }
 
   function initSmartBackBar() {
-    // Home page par koi back button ya bar nahi dikhana hai
     if (isHomePage()) return;
     if (document.getElementById('sjf-smart-nav-bar')) return;
+
+    var route = getRouteInfo();
 
     var style = document.createElement('style');
     style.id = 'sjf-smart-nav-style';
@@ -130,16 +187,34 @@
     btn.innerHTML = '<span style="font-size:14px;line-height:1;">&#8592;</span><span>Back</span>';
 
     btn.addEventListener('click', function () {
-      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
+      if (route.forceParent) {
+        window.location.href = route.parentUrl;
+        return;
+      }
+      var hasInternalReferrer =
+        document.referrer &&
+        document.referrer.indexOf(window.location.host) !== -1 &&
+        document.referrer !== window.location.href;
+
+      if (window.history.length > 1 && hasInternalReferrer) {
         window.history.back();
       } else {
-        window.location.href = '/';
+        window.location.href = route.parentUrl || '/';
       }
     });
 
     var crumb = document.createElement('div');
     crumb.className = 'sjf-breadcrumb';
-    crumb.innerHTML = '<a href="/">Home</a><span>/</span><span class="sjf-breadcrumb-current">' + getFriendlyPageName() + '</span>';
+    if (route.parentLabel) {
+      crumb.innerHTML =
+        '<a href="/">Home</a><span>/</span>' +
+        '<a href="' + route.parentUrl + '">' + route.parentLabel + '</a><span>/</span>' +
+        '<span class="sjf-breadcrumb-current">' + route.label + '</span>';
+    } else {
+      crumb.innerHTML =
+        '<a href="/">Home</a><span>/</span>' +
+        '<span class="sjf-breadcrumb-current">' + route.label + '</span>';
+    }
 
     left.appendChild(btn);
     left.appendChild(crumb);
