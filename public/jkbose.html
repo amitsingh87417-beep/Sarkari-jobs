@@ -34,6 +34,110 @@
     }
     a { color: var(--primary); text-decoration: none; }
 
+
+    body.dark-mode {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    body.dark-mode .topbar-white,
+    body.dark-mode .sub-bar,
+    body.dark-mode .theme-pill {
+      background: #111827;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark-mode .nav-white a,
+    body.dark-mode .crumb-home { color: #cbd5e1; }
+    body.dark-mode .home-pill { background: #1e293b; color: #93c5fd; border-color: #334155; }
+    body.dark-mode .back-pill { background: #1e3a8a; color: #dbeafe; border-color: #1d4ed8; }
+    body.dark-mode th { background: #1e3a8a; color: #e0e7ff; }
+    body.dark-mode tr:nth-child(even) td { background: #0f172a; }
+    body.dark-mode input[type="number"], body.dark-mode select, body.dark-mode .quiz-opt {
+      background: #0f172a; color: #f1f5f9; border-color: #334155;
+    }
+    body.dark-mode .pyq-ans { background: #0f172a; color: #e2e8f0; }
+    body.dark-mode .auto-quiz-box { background: linear-gradient(135deg, #172554, #064e3b); border-color: #1e40af; }
+    body.dark-mode .auto-quiz-box h3 { color: #f8fafc !important; }
+    body.dark-mode .result-box { background: #172554; border-color: #1d4ed8; color: #e0e7ff; }
+
+    /* Matching White Topbar */
+    .topbar-white {
+      position: sticky; top: 0; z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-white-inner {
+      max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .sj-brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .sj-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff; font-weight: 900; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: -0.02em;
+    }
+    .sj-title { font-weight: 800; font-size: 0.98rem; color: var(--text); line-height: 1.15; }
+    .sj-sub { font-size: 0.65rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+
+    .nav-white { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-white a {
+      color: #334155; font-size: 0.84rem; font-weight: 600;
+      padding: 6px 9px; border-radius: 8px; transition: 0.2s;
+    }
+    .nav-white a:hover { background: #eff6ff; color: var(--primary); }
+
+    .home-pill {
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    }
+    .home-pill:hover { background: #dbeafe; }
+
+    /* Matching Sub-bar: <- Back | Home / JKBOSE Hub */
+    .sub-bar {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 14px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .back-pill:hover { background: #dbeafe; transform: translateX(-2px); }
+    .breadcrumb { font-size: 0.84rem; display: flex; align-items: center; gap: 6px; }
+    .crumb-home { color: var(--muted); font-weight: 600; }
+    .crumb-sep { color: #94a3b8; }
+    .crumb-curr { color: var(--text); font-weight: 800; }
+
+    /* Matching Theme Bar */
+    .theme-bar {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+      font-size: 0.82rem; font-weight: 700; color: var(--muted);
+    }
+    .theme-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: #ffffff; color: var(--text);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .theme-pill.active {
+      background: #2563eb; color: #ffffff; border-color: #2563eb;
+    }
+
     /* Header */
     .topbar {
       position: sticky; top: 0; z-index: 100;
@@ -47,6 +151,17 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap;
     }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .back-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateX(-2px); }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
     .brand {
       display: flex; align-items: center; gap: 10px;
       color: #fff; font-weight: 800; font-size: 1.06rem;
@@ -299,15 +414,17 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="/" class="brand">
-        <span>Sarkari Jobs Fast</span>
-        <span class="brand-badge">JKBOSE Hub v7.2</span>
+  <!-- Top Navigation (Matched to Sarkari Jobs Fast Site UI) -->
+  <header class="topbar-white">
+    <div class="topbar-white-inner">
+      <a href="/" class="sj-brand">
+        <div class="sj-logo">SJ</div>
+        <div>
+          <div class="sj-title">Sarkari Jobs Fast</div>
+          <div class="sj-sub">INDIA • JAMMU &amp; KASHMIR</div>
+        </div>
       </a>
-      <nav class="nav-links">
-        <a href="/">Home</a>
+      <nav class="nav-white">
         <a href="#gazette">Result PDFs</a>
         <a href="#classes">10th / 11th / 12th</a>
         <a href="#services">Forms &amp; Papers</a>
@@ -315,10 +432,28 @@
         <a href="#calculators">Calculators</a>
         <a href="#faqs">FAQs</a>
       </nav>
+      <a href="/" class="home-pill">Home</a>
     </div>
   </header>
 
   <main class="container">
+
+    <!-- Back Button & Breadcrumb Bar (Same as Student Hub) -->
+    <div class="sub-bar">
+      <button type="button" class="back-pill" onclick="goBack()">← Back</button>
+      <div class="breadcrumb">
+        <a href="/" class="crumb-home">Home</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-curr">JKBOSE Hub</span>
+      </div>
+    </div>
+
+    <!-- Theme Switcher (Light / Dark) -->
+    <div class="theme-bar">
+      <span>Theme:</span>
+      <button type="button" class="theme-pill active" id="btnLight" onclick="setTheme('light')">☀️ Light</button>
+      <button type="button" class="theme-pill" id="btnDark" onclick="setTheme('dark')">🌙 Dark</button>
+    </div>
 
     <!-- HERO: Latest Result Banner -->
     <section id="gazette" class="hero">
@@ -767,6 +902,28 @@
   </footer>
 
   <script>
+    // 0. Smart Back Button (goes back if came from another page, else Home)
+    function goBack() {
+      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
+        window.history.back();
+      } else {
+        window.location.href = "/";
+      }
+    }
+
+    // Theme Switcher (Light / Dark with localStorage)
+    function setTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-mode", isDark);
+      document.getElementById("btnDark").classList.toggle("active", isDark);
+      document.getElementById("btnLight").classList.toggle("active", !isDark);
+      localStorage.setItem("sjf_theme", mode);
+    }
+    (function initTheme() {
+      const saved = localStorage.getItem("sjf_theme");
+      if (saved === "dark") setTheme("dark");
+    })();
+
     // 1. Countdown Timer
     (function startCountdown() {
       const target = new Date("2027-03-01T09:00:00+05:30").getTime();
