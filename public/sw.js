@@ -1,12 +1,13 @@
 /* Sarkari Jobs Fast v3.5 Pro — PWA Service Worker (Fast Mobile & Installable App) */
-const CACHE_NAME = "sju-v56-static";
+const CACHE_NAME = "sju-v57-static";
 const CORE_ASSETS = [
   "/",
   "/styles.css?v=5.6",
   "/favicon-192x192.png",
   "/favicon-512x512.png",
   "/site.webmanifest",
-  "/v20-advance-bar.js"
+  "/v20-advance-bar.js",
+  "/jkbose.html"
 ];
 
 self.addEventListener("install", (event) => {
