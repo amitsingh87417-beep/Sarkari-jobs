@@ -43,14 +43,15 @@
   bar.innerHTML = `
     <div class="sju-adv-inner">
       <div class="sju-adv-left">
-        <span class="sju-adv-badge"><span class="sju-adv-dot"></span>LIVE SYNC: 12 DEC 2026</span>
+        <span class="sju-adv-badge"><span class="sju-adv-dot"></span>LIVE SYNC: 15 DEC 2026</span>
         <span class="sju-adv-stat" id="sjuLiveCountStat">All India + 36 States &amp; UTs Active</span>
       </div>
       <div class="sju-adv-pills">
         <a class="sju-adv-pill hot" href="/typing-wall.html">⌨️ Typing Pro v3</a>
         <a class="sju-adv-pill" href="/mock-test.html">🧠 AI Mock Test</a>
         <a class="sju-adv-pill" href="/papers.html">📄 100-Q Hard PDFs</a>
-        <a class="sju-adv-pill" href="/student-hub.html">📰 12 Dec Current Affairs</a>
+        <a class="sju-adv-pill" href="/student-hub.html">📰 15 Dec Current Affairs</a>
+        <a class="sju-adv-pill hot" href="/jkbose.html">🎓 JKBOSE 10th/12th</a>
         <button type="button" class="sju-adv-pill" id="sjuJkQuickBtn">🏔️ J&amp;K Special</button>
         <button type="button" class="sju-adv-pill" id="sjuThemeToggleBtn">🌙 Dark UI</button>
       </div>
