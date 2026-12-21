@@ -1,5 +1,101 @@
 [
   {
+    "id": "ca-2026-dec21-01",
+    "title": "National Mathematics Day Preview & Digital Education Push Across India (21 Dec 2026)",
+    "summary": "Schools, universities, and competitive exam portals across India launch special STEM & quantitative aptitude drives ahead of National Mathematics Day on 22 December.",
+    "category": "National & Education",
+    "date": "21 Dec 2026",
+    "source": "PIB / Ministry of Education",
+    "sourceUrl": "https://pib.gov.in/",
+    "isImportant": true,
+    "addedBy": "v7-pro",
+    "createdAt": "2026-12-21T16:45:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec21-02",
+    "title": "J&K Administration Expands Online Recruitment & JKBOSE Digital Student Services",
+    "summary": "Jammu & Kashmir UT strengthens transparent CBT/OMR exam centres and DigiLocker marksheet integration for JKBOSE 10th, 11th, and 12th students.",
+    "category": "Jammu & Kashmir",
+    "date": "21 Dec 2026",
+    "source": "DIPR J&K / JKBOSE",
+    "sourceUrl": "https://jkbose.nic.in/",
+    "isImportant": true,
+    "addedBy": "v7-pro",
+    "createdAt": "2026-12-21T16:45:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec21-03",
+    "title": "Indian Railways Accelerates Station Modernization & 2026-27 Mega Recruitment Calendar",
+    "summary": "RRB streamlines centralized CBT scheduling for ALP, Technician, NTPC, and Level-1 Group D posts alongside Amrit Bharat station upgrades.",
+    "category": "Economy & Railways",
+    "date": "21 Dec 2026",
+    "source": "Ministry of Railways / PIB",
+    "sourceUrl": "https://indianrailways.gov.in/",
+    "isImportant": true,
+    "addedBy": "v7-pro",
+    "createdAt": "2026-12-21T16:45:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec21-04",
+    "title": "UPI Daily Transactions Hit Fresh Winter Record Amid Expanding Rural Digital Adoption",
+    "summary": "NPCI reports record high UPI volume in December 2026 driven by UPI Lite and seamless small-ticket payments across rural and semi-urban India.",
+    "category": "Banking & Economy",
+    "date": "21 Dec 2026",
+    "source": "NPCI / RBI",
+    "sourceUrl": "https://www.npci.org.in/",
+    "isImportant": true,
+    "addedBy": "v7-pro",
+    "createdAt": "2026-12-21T16:45:00.000Z"
+  },
+  {
+    "id": "ca-2026-dec16-vijay-diwas-2026",
+    "title": "Nation Commemorates 55th Vijay Diwas (16 December 2026)",
+    "summary": "The Indian Armed Forces paid tribute to the bravery and sacrifice of soldiers during the 1971 Indo-Pak War on the 55th Vijay Diwas across New Delhi, Jammu, and regional commands.",
+    "category": "Defence",
+    "date": "16 Dec 2026",
+    "examRelevance": "NDA, CDS, AFCAT, Agniveer, SSC GD, CRPF"
+  },
+  {
+    "id": "ca-2026-dec17-rbi-digital-payment-security",
+    "title": "RBI Strengthens Digital Payment Security & UPI Fraud Prevention Guidelines",
+    "summary": "The Reserve Bank of India issued updated cybersecurity and transaction-monitoring frameworks for banks and payment aggregators to curb real-time digital payment fraud.",
+    "category": "Economy & Banking",
+    "date": "17 Dec 2026",
+    "examRelevance": "IBPS, SBI, RBI, SSC"
+  },
+  {
+    "id": "ca-2026-dec18-minorities-rights-day",
+    "title": "India Observes Minorities Rights Day 2026 & International Migrants Day",
+    "summary": "December 18 marked Minorities Rights Day across India under the National Commission for Minorities (NCM), highlighting constitutional safeguards under Articles 29 and 30.",
+    "category": "Important Days & Polity",
+    "date": "18 Dec 2026",
+    "examRelevance": "SSC, Railways, Banking, State PSC"
+  },
+  {
+    "id": "ca-2026-dec19-jk-winter-tourism-connectivity",
+    "title": "J&K Boosts Winter Connectivity & Digital Public Services Across Rajouri, Jammu & Kashmir Valley",
+    "summary": "Jammu & Kashmir administration expanded winter road clearance readiness, e-governance portals, and tourism infrastructure circuits ahead of the peak winter season.",
+    "category": "Jammu & Kashmir",
+    "date": "19 Dec 2026",
+    "examRelevance": "JKSSB, JKPSC, JK Police"
+  },
+  {
+    "id": "ca-2026-dec20-isro-spadex-update",
+    "title": "ISRO Advances Autonomous Space Docking & Gaganyaan Crew Recovery Trials",
+    "summary": "ISRO successfully completed key telemetry and recovery subsystem validations in December 2026, strengthening India's roadmap for orbital docking and human spaceflight missions.",
+    "category": "Science & Tech",
+    "date": "20 Dec 2026",
+    "examRelevance": "UPSC, SSC CGL, RRB NTPC, Defence"
+  },
+  {
+    "id": "ca-2026-dec21-good-governance-week",
+    "title": "Nationwide Good Governance Week (Sushasan Saptah) 2026 Kicks Off Across All Districts",
+    "summary": "The Department of Administrative Reforms and Public Grievances (DARPG) launched the 'Prashasan Gaon Ki Ore' 2026 campaign across all districts of India, including Jammu & Kashmir, focusing on speedy grievance redressal and digital service delivery.",
+    "category": "National",
+    "date": "21 Dec 2026",
+    "examRelevance": "SSC, UPSC, JKSSB, Railways"
+  },
+  {
     "id": "ca-2026-dec15-president-assent-107th-amendment-delimitation",
     "title": "President Droupadi Murmu Assents to 3 Historic Bills on 33% Women's Reservation & Delimitation",
     "summary": "President Droupadi Murmu gave assent to the Constitution (107th Amendment) Act, 2026 (132nd Amendment Bill) providing 33% reservation for women in Lok Sabha & State Assemblies for 15 years, along with the Delimitation Act, 2026 and the UT Laws (Amendment) Act, 2026.",
