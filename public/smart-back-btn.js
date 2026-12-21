@@ -74,6 +74,9 @@
     if (path.indexOf('terms') !== -1) {
       return { label: 'Terms & Disclaimer', parentUrl: '/' };
     }
+    if (path.indexOf('sitemap') !== -1) {
+      return { label: 'Website Sitemap', parentUrl: '/' };
+    }
     if (path.indexOf('admin') !== -1) {
       return { label: 'Admin Panel', parentUrl: '/' };
     }
